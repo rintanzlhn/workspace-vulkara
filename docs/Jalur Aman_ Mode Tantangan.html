@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jalur Aman: Mode Tantangan</title>
+<style>
+:root{--bg:#f4f7ef;--card:#fff;--tx:#1f2a1c;--mu:#5d6b58;--ac:#e8590c;--ok:#2f9e44;--bad:#e03131;--ln:#d7e0cf;--road:#9aa591;--land:#e9f0df;--riv:#a5d8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1f281c;--tx:#eaf2e4;--mu:#a3b39a;--ac:#ff8a3d;--ok:#51cf66;--bad:#ff6b6b;--ln:#33422f;--road:#6b7a63;--land:#1b2418;--riv:#1c4a6e}}
+:root[data-theme="dark"]{--bg:#141a12;--card:#1f281c;--tx:#eaf2e4;--mu:#a3b39a;--ac:#ff8a3d;--ok:#51cf66;--bad:#ff6b6b;--ln:#33422f;--road:#6b7a63;--land:#1b2418;--riv:#1c4a6e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:10px;gap:8px}
+.screen{display:none;flex:1;flex-direction:column;gap:8px;min-height:0}
+.screen.on{display:flex}
+h1{margin:0;font-size:28px}h2{margin:0;font-size:21px}
+p{margin:0;color:var(--mu);font-size:14px;line-height:1.45}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;width:100%}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.btn:active{transform:scale(.97)}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;overflow:auto}
+.big{font-size:68px}
+.top{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:13px}
+.pill{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:5px 9px;white-space:nowrap}
+.bar{height:12px;border-radius:8px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c92a2a,#f76707,#ffd43b);transition:width .2s linear}
+#mapwrap{flex:1;min-height:0;background:var(--land);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+.msg{background:var(--card);border-left:4px solid var(--ac);border-radius:8px;padding:8px 10px;font-size:13px;min-height:42px}
+.leg{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:11px;color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:13px;text-align:left;width:100%;line-height:1.5}
+.stars{font-size:36px}
+.lbl{font-size:10px;fill:var(--tx);font-weight:700;text-anchor:middle;pointer-events:none}
+.tm{font-size:9px;fill:var(--mu);text-anchor:middle;pointer-events:none}
+.ic{font-size:12px;text-anchor:middle;pointer-events:none}
+.pulse{animation:pu 1s infinite}
+@keyframes pu{50%{opacity:.3}}
+.flash{animation:fl .5s}
+@keyframes fl{0%{background:var(--bad);color:#fff}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="screen on" id="s-home">
+  <div class="center">
+    <div class="big">🌋</div>
+    <h1>Jalur Aman: Tantangan</h1>
+    <p>5 level, 3 nyawa. Jalur bahaya diacak setiap main dan bisa muncul mendadak.</p>
+    <div class="card"><b>Yang bikin sulit</b><br>🔥 Awan panas turun dari gunung. Titik di atas garis merah tertutup. Segera tinggalkan Rumah!<br>⚠️ Pohon tumbang dan lahar menutup jalan saat permainan berjalan.<br>🧓 Jemput warga di jalan untuk bonus besar, tapi langkahmu jadi lebih lambat.<br>❤️ Gagal berarti kehilangan nyawa. Nyawa habis, mulai dari level 1.</div>
+  </div>
+  <button class="btn" onclick="newGame()">Mulai Tantangan</button>
+</div>
+
+<div class="screen" id="s-game">
+  <div class="top"><span class="pill" id="lv"></span><span class="pill" id="tm"></span><span class="pill" id="sc"></span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="mapwrap"><svg id="svg" viewBox="0 0 340 420" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="msg" id="msg"></div>
+  <div class="leg"><span>🌊 Lahar</span><span>🌫️ Abu +3s</span><span>🚗 Macet +3s</span><span>🚧 Rusak +2s</span><span>⛔ Tutup</span><span>⚠️ Rawan</span><span>🌳 Pohon tumbang</span><span>🧓 Warga</span></div>
+</div>
+
+<div class="screen" id="s-end">
+  <div class="center">
+    <div class="big" id="eicon"></div>
+    <h2 id="etitle"></h2>
+    <div class="stars" id="estars"></div>
+    <div class="card" id="esum"></div>
+    <div class="card" id="etip"></div>
+  </div>
+  <button class="btn" id="nbtn"></button>
+  <button class="btn sec" onclick="newGame()">Mulai dari Awal</button>
+</div>
+
+</div>
+<script>
+var N={H:{x:170,y:110,n:"Rumah"},A:{x:80,y:170,n:"Jl. Kali"},B:{x:170,y:190,n:"Simpang"},C:{x:260,y:170,n:"Jl. Kebun"},D:{x:55,y:260,n:"Jembatan"},E:{x:165,y:280,n:"Pasar"},F:{x:275,y:265,n:"Tanjakan"},G:{x:95,y:335,n:"Sekolah"},S1:{x:45,y:385,n:"Titik A",s:10},S2:{x:170,y:390,n:"Shelter B",s:20},S3:{x:295,y:385,n:"Titik C",s:10}};
+var E=[["H","A",4],["H","B",5],["H","C",4],["A","B",3],["B","C",3],["A","D",5],["B","E",5],["C","F",6],["D","E",4],["D","S1",4],["E","G",4],["E","S2",4],["F","S3",4],["F","E",5],["G","S1",3],["G","S2",4]];
+var EM={};E.forEach(function(e){EM[kk(e[0],e[1])]=[e[0],e[1],e[2]]});
+function kk(a,b){return a<b?a+"-"+b:b+"-"+a}
+var LV=[
+{name:"Waspada",T:42,haz:3,evt:0,wg:0,pool:["lahar","abu","tutup"]},
+{name:"Siaga",T:36,haz:4,evt:1,wg:1,pool:["lahar","abu","macet","tutup"]},
+{name:"Awas",T:31,haz:5,evt:2,wg:2,pool:["lahar","abu","macet","rusak","tutup"]},
+{name:"Kritis",T:27,haz:6,evt:2,wg:2,pool:["lahar","abu","macet","rusak","tutup","lahar"]},
+{name:"Darurat",T:24,haz:7,evt:3,wg:3,pool:["lahar","abu","macet","rusak","tutup","lahar"]}
+];
+var TIPS=["Segera tinggalkan zona dekat kawah. Awan panas bergerak jauh lebih cepat dari manusia.","Ikuti jalur evakuasi resmi dan jauhi aliran sungai karena lahar mengikuti lembah.","Pantau informasi BPBD dan PVMBG. Jalur bisa berubah saat kondisi memburuk.","Bantu lansia, anak, dan penyandang disabilitas, tetapi tetap utamakan keselamatan bersama.","Siapkan rute alternatif. Jalur terpendek belum tentu yang masih terbuka."];
+var lvl=0,lives=3,total=0,T=0,left=0,score=0,cur="H",mv=null,path=["H"],run=false,last=0,hz={},wg={},carry=0,over=false,acc=0,said={};
+function $(i){return document.getElementById(i)}
+function show(i){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});$(i).classList.add("on")}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function nb(n){var r=[];E.forEach(function(e){if(e[0]==n)r.push(e[1]);else if(e[1]==n)r.push(e[0])});return r}
+function LY(){return 30+(1-left/T)*190}
+function sp(){ // jalur tercepat dengan semua penutupan dianggap tertutup
+  var d={H:0},q=["H"];
+  while(q.length){q.sort(function(a,b){return d[a]-d[b]});var u=q.shift();
+    nb(u).forEach(function(v){var k=kk(u,v),h=hz[k],c=EM[k][2];
+      if(h&&(h.t=="tutup"||h.t=="lahar"||h.t=="evt"))return;
+      if(h)c+=h.t=="abu"||h.t=="macet"?3:2;
+      if(d[v]===undefined||d[u]+c<d[v]){d[v]=d[u]+c;if(!N[v].s)q.push(v)}})}
+  var b=99;for(var id in N)if(N[id].s&&d[id]!==undefined)b=Math.min(b,d[id]);return b}
+function gen(L){
+  var keys=Object.keys(EM);
+  for(var t=0;t<80;t++){
+    hz={};var ks=shuf(keys),i=0;
+    for(;i<L.haz;i++){var ty=L.pool[Math.floor(Math.random()*L.pool.length)];hz[ks[i]]={t:ty,at:Math.round(4+Math.random()*L.T*.4)}}
+    for(var j=0;j<L.evt;j++,i++)hz[ks[i]]={t:"evt",at:Math.round(L.T*.25+Math.random()*L.T*.4)};
+    if(sp()<=L.T*.72)return}
+}
+function newGame(){lives=3;total=0;start(0)}
+function start(l){
+  lvl=l;var L=LV[l];T=L.T;left=T;score=0;cur="H";mv=null;path=["H"];over=false;carry=0;said={};acc=0;
+  gen(L);wg={};shuf(["A","B","C","D","E","F","G"]).slice(0,L.wg).forEach(function(n){wg[n]=1});
+  show("s-game");build();
+  say("Ketuk titik yang berkedip. Garis merah dari gunung terus turun, segera keluar dari Rumah!");
+  run=true;last=performance.now();requestAnimationFrame(loop);
+}
+function say(t){var m=$("msg");m.innerHTML=t;m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash")}
+function st(k){var e=EM[k],ly=LY();if(N[e[0]].y<ly||N[e[1]].y<ly)return "closed";var h=hz[k];if(!h)return "ok";var el=T-left;
+  if(h.t=="tutup")return "closed";if(h.t=="lahar")return el>=h.at?"closed":"warn";
+  if(h.t=="evt")return el>=h.at?"closed":el>=h.at-3?"warn":"ok";return "slow"}
+function icon(k){var e=EM[k],ly=LY(),s=st(k),h=hz[k];
+  if(N[e[0]].y<ly||N[e[1]].y<ly)return "🔥";if(!h)return "";
+  if(h.t=="evt")return s=="closed"?"🌳":s=="warn"?"⚠️":"";
+  if(s=="closed")return h.t=="lahar"?"🌊":"⛔";if(s=="warn")return "⚠️";
+  return {abu:"🌫️",macet:"🚗",rusak:"🚧"}[h.t]}
+function build(){
+  var s='<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c92a2a"/><stop offset="1" stop-color="#f76707" stop-opacity=".55"/></linearGradient></defs>';
+  s+='<path d="M0 230 C60 200 80 260 150 240 S300 150 340 200 L340 215 C300 170 200 270 150 258 S60 220 0 250Z" fill="var(--riv)"/>';
+  E.forEach(function(e){var a=N[e[0]],b=N[e[1]],k=kk(e[0],e[1]);
+    s+='<line id="e-'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="var(--road)" stroke-width="5" stroke-linecap="round"/>';
+    var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    s+='<text class="tm" x="'+mx+'" y="'+(my+14)+'">'+e[2]+'s</text><text class="ic" id="i-'+k+'" x="'+mx+'" y="'+(my+4)+'"></text>'});
+  for(var id in N){var n=N[id],sf=n.s?1:0;
+    s+='<g onclick="go(\''+id+'\')"><circle id="r-'+id+'" cx="'+n.x+'" cy="'+n.y+'" r="21" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>';
+    s+='<circle cx="'+n.x+'" cy="'+n.y+'" r="14" fill="'+(sf?'var(--ok)':'var(--card)')+'" stroke="'+(sf?'var(--ok)':'var(--road)')+'" stroke-width="2"/>';
+    s+='<text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-size="14" pointer-events="none">'+(id=="H"?"🏠":sf?"🏕️":"•")+'</text>';
+    s+='<text class="lbl" x="'+n.x+'" y="'+(n.y-19)+'">'+n.n+'</text></g>';
+    if(wg[id])s+='<text id="w-'+id+'" x="'+(n.x+17)+'" y="'+(n.y-8)+'" font-size="16" pointer-events="none">🧓</text>'}
+  s+='<rect id="lava" x="0" y="0" width="340" height="30" fill="url(#lg)" pointer-events="none"/><line id="ll" x1="0" x2="340" y1="30" y2="30" stroke="#c92a2a" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"/>';
+  s+='<text x="170" y="24" text-anchor="middle" font-size="22" pointer-events="none">🌋</text>';
+  s+='<text id="pl" x="170" y="117" text-anchor="middle" font-size="22" pointer-events="none">🏃</text>';
+  $("svg").innerHTML=s;refresh();
+}
+function refresh(){
+  E.forEach(function(e){var k=kk(e[0],e[1]),el=$("e-"+k),s=st(k);
+    el.setAttribute("stroke",s=="closed"?"var(--bad)":s=="warn"?"var(--ac)":"var(--road)");
+    el.setAttribute("stroke-dasharray",s=="closed"?"2 7":"");$("i-"+k).textContent=icon(k)});
+  for(var i=1;i<path.length;i++){var k2=kk(path[i-1],path[i]);if(st(k2)!="closed")$("e-"+k2).setAttribute("stroke","var(--ok)")}
+  for(var id in N){var on=!mv&&!over&&nb(cur).indexOf(id)>=0&&N[id].y>=LY();var r=$("r-"+id);r.setAttribute("opacity",on?"1":"0");r.setAttribute("class",on?"pulse":"")}
+  if(!mv){$("pl").setAttribute("x",N[cur].x);$("pl").setAttribute("y",N[cur].y+7)}
+  hud();
+}
+function hud(){
+  $("lv").textContent="L"+(lvl+1)+" "+"❤️".repeat(lives);
+  $("sc").textContent="Skor "+(total+score)+(carry?" 🧓"+carry:"");
+  $("tm").textContent="⏱ "+Math.ceil(left)+"s";
+}
+function go(to){
+  if(mv||over||nb(cur).indexOf(to)<0)return;
+  var k=kk(cur,to),s=st(k),h=hz[k],dur=EM[k][2],ex="";
+  if(s=="closed"){score-=10;left=Math.max(0,left-2);say("⛔ <b>Jalur tertutup!</b> -2 detik dan -10 poin. Pilih jalur lain.");if(navigator.vibrate)try{navigator.vibrate(80)}catch(x){}hud();return}
+  if(s=="warn"){var p=h.t=="lahar"?25:15;score-=p;ex="⚠️ Menerobos jalur rawan (-"+p+").";}
+  else if(h){
+    if(h.t=="abu"){dur+=3;score-=5;ex="🌫️ Abu tebal (+3s, -5).";}
+    if(h.t=="macet"){dur+=3;ex="🚗 Macet (+3s).";}
+    if(h.t=="rusak"){dur+=2;score-=10;ex="🚧 Jalan rusak (+2s, -10).";}}
+  if(carry){dur+=carry;ex+=" 🧓 Membantu warga (+"+carry+"s).";}
+  mv={from:cur,to:to,p:0,dur:dur};say("Menuju <b>"+N[to].n+"</b>. "+ex);refresh();
+}
+function loop(t){
+  if(!run)return;
+  var dt=Math.min(.1,(t-last)/1000);last=t;
+  if(!over){
+    var prev=T-left;left-=dt;var el=T-left;
+    for(var k in hz){var h=hz[k];
+      if(h.t=="lahar"&&prev<h.at&&el>=h.at)say("🌊 <b>Lahar mengalir!</b> Jalur "+nm(k)+" tertutup.");
+      if(h.t=="evt"){if(prev<h.at-3&&el>=h.at-3)say("⚠️ <b>Awas!</b> Pohon akan tumbang di jalur "+nm(k)+" dalam 3 detik.");
+        if(prev<h.at&&el>=h.at)say("🌳 Jalur "+nm(k)+" tertutup pohon tumbang.")}}
+    var py=N[cur].y;
+    if(mv){mv.p+=dt/mv.dur;var a=N[mv.from],b=N[mv.to],p=Math.min(1,mv.p),px=a.x+(b.x-a.x)*p;py=a.y+(b.y-a.y)*p;
+      $("pl").setAttribute("x",px);$("pl").setAttribute("y",py+7);
+      if(mv.p>=1){cur=mv.to;path.push(cur);mv=null;py=N[cur].y;
+        if(wg[cur]){delete wg[cur];carry++;score+=30;var w=$("w-"+cur);if(w)w.remove();say("🧓 Kamu menjemput warga! +30 poin. Langkahmu jadi lebih lambat.")}
+        else if(!N[cur].s)say("Kamu di <b>"+N[cur].n+"</b>. Pilih jalur berikutnya.");
+        refresh();if(N[cur].s){end(true);return}}}
+    if(py<LY()-2){end(false,"Awan panas menyapu posisimu!");return}
+    if(left<=0){left=0;end(false,"Waktu habis, jalur ditutup abu dan material vulkanik.");return}
+    $("bar").style.width=(left/T*100)+"%";
+    var ly=LY();$("lava").setAttribute("height",ly);$("ll").setAttribute("y1",ly);$("ll").setAttribute("y2",ly);
+    acc+=dt;if(acc>.4){acc=0;refresh()}else hud();
+  }
+  requestAnimationFrame(loop);
+}
+function nm(k){var e=EM[k];return N[e[0]].n+" – "+N[e[1]].n}
+function end(win,why){
+  over=true;run=false;
+  var tb=Math.floor(left*3),sb=win?N[cur].s:0,wb=win?carry*40:0,fin=win?Math.max(0,score+100+tb+sb+wb):0;
+  if(win)total+=fin;else lives--;
+  var route=path.map(function(i){return N[i].n}).join(" → ");
+  $("eicon").textContent=win?"🏕️":"🌋";
+  $("etitle").textContent=win?"Selamat sampai "+N[cur].n+"!":why;
+  var stars=win?(fin>=250?3:fin>=170?2:1):0;
+  $("estars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+  $("esum").innerHTML="<b>Jalur:</b> "+route+"<br>"+(win?"<b>Sisa waktu:</b> "+Math.ceil(left)+"s (bonus "+tb+")<br><b>Titik kumpul:</b> +"+sb+"<br><b>Warga diselamatkan:</b> "+carry+" (+"+wb+")<br><b>Skor level: "+fin+"</b><br>":"<b>Nyawa tersisa:</b> "+"❤️".repeat(lives)+(lives?"":" 0")+"<br>")+"<b>Total skor: "+total+"</b>";
+  $("etip").textContent="💡 "+TIPS[Math.floor(Math.random()*TIPS.length)];
+  var b=$("nbtn");
+  if(win&&lvl<LV.length-1){b.textContent="Lanjut ke Level "+(lvl+2);b.onclick=function(){start(lvl+1)}}
+  else if(win){b.textContent="Tantangan Selesai! Main Lagi";b.onclick=newGame}
+  else if(lives>0){b.textContent="Ulangi Level (jalur diacak ulang)";b.onclick=function(){start(lvl)}}
+  else{b.textContent="Nyawa habis, mulai dari awal";b.onclick=newGame}
+  show("s-end");
+}
+</script>
+</body>
+</html>

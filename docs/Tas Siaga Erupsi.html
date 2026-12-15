@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tas Siaga Erupsi</title>
+<style>
+:root{--bg:#fff7ed;--card:#ffffff;--tx:#2b1a12;--mu:#7a5c4d;--ac:#e8590c;--ok:#2f9e44;--bad:#e03131;--ln:#f1d9c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1210;--card:#2a1c18;--tx:#fbeee6;--mu:#c4a596;--ac:#ff8a3d;--ok:#51cf66;--bad:#ff6b6b;--ln:#4a3028}}
+:root[data-theme="dark"]{--bg:#1c1210;--card:#2a1c18;--tx:#fbeee6;--mu:#c4a596;--ac:#ff8a3d;--ok:#51cf66;--bad:#ff6b6b;--ln:#4a3028}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:12px;gap:10px}
+.screen{display:none;flex:1;flex-direction:column;gap:10px;min-height:0}
+.screen.on{display:flex}
+h1{margin:0;font-size:28px;line-height:1.1}
+h2{margin:0;font-size:20px}
+p{margin:0;color:var(--mu);font-size:14px;line-height:1.45}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;width:100%}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
+.btn:active{transform:scale(.97)}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+.big{font-size:84px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.pill{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:4px 10px}
+.lava{height:14px;border-radius:8px;background:var(--ln);overflow:hidden}
+.lava i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd43b,#f76707,#c92a2a);transition:width .25s linear}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;min-height:0;align-content:start;overflow:auto}
+.item{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px}
+.item b{font-size:32px;font-weight:400}
+.item:active{transform:scale(.93)}
+.bag{background:var(--card);border:2px dashed var(--ac);border-radius:16px;padding:8px}
+.bag .t{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between}
+.slots{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.slot{aspect-ratio:1;border-radius:8px;background:var(--bg);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:20px}
+.slot.f{border-color:var(--ac)}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.res{overflow:auto;flex:1;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px;font-size:13px}
+.row span{font-size:24px}
+.row em{font-style:normal;color:var(--mu);display:block;font-size:12px}
+.tag{margin-left:auto;font-weight:700;white-space:nowrap}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.tip{background:var(--card);border-left:4px solid var(--ac);border-radius:8px;padding:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="screen on" id="s-home">
+  <div class="center">
+    <div class="big">🌋</div>
+    <h1>Tas Siaga Erupsi</h1>
+    <p>Gunung mengeluarkan abu! Kamu punya waktu singkat untuk mengisi tas siaga. Pilih perlengkapan yang benar-benar penting, tas hanya muat 8 barang.</p>
+    <div class="tip" style="text-align:left">Ketuk barang untuk memasukkan ke tas. Ketuk barang di tas untuk mengeluarkannya.</div>
+  </div>
+  <button class="btn" onclick="start(0)">Mulai Main</button>
+</div>
+
+<div class="screen" id="s-game">
+  <div class="top"><span class="pill" id="lv"></span><span class="pill" id="st"></span><span class="pill" id="tm"></span></div>
+  <div class="lava"><i id="lava"></i></div>
+  <div class="grid" id="grid"></div>
+  <div class="bag" id="bag"><div class="t"><span>🎒 Tas Siaga</span><span id="cnt"></span></div><div class="slots" id="slots"></div></div>
+  <button class="btn" onclick="finish()">Lari Mengungsi! 🏃</button>
+</div>
+
+<div class="screen" id="s-end">
+  <h2 id="etitle"></h2>
+  <p id="esum"></p>
+  <div class="res" id="res"></div>
+  <div class="tip" id="etip"></div>
+  <button class="btn" id="nbtn"></button>
+  <button class="btn sec" onclick="start(0)">Main dari Awal</button>
+</div>
+
+</div>
+<script>
+// type: e=penting, u=berguna, x=tidak perlu
+var ITEMS=[
+{n:"Masker N95",i:"😷",t:"e",w:"Melindungi paru-paru dari abu vulkanik."},
+{n:"Kacamata",i:"🥽",t:"e",w:"Melindungi mata dari abu halus."},
+{n:"Senter",i:"🔦",t:"e",w:"Abu pekat bisa membuat siang gelap, listrik sering padam."},
+{n:"Air minum",i:"💧",t:"e",w:"Sumber air bisa tercemar abu."},
+{n:"P3K",i:"🩹",t:"e",w:"Untuk luka ringan saat evakuasi."},
+{n:"Dokumen",i:"📄",t:"e",w:"KTP, KK, dan surat penting dalam map tahan air."},
+{n:"Power bank",i:"🔋",t:"e",w:"Agar ponsel tetap hidup untuk informasi dan kontak."},
+{n:"Radio baterai",i:"📻",t:"e",w:"Memantau arahan resmi saat sinyal terganggu."},
+{n:"Makanan awet",i:"🥫",t:"e",w:"Cadangan energi di pengungsian."},
+{n:"Obat pribadi",i:"💊",t:"e",w:"Obat rutin tidak boleh terputus."},
+{n:"Peta evakuasi",i:"🗺️",t:"e",w:"Mengetahui jalur dan titik kumpul."},
+{n:"Baju ganti",i:"👕",t:"u",w:"Berguna, tetapi cukup satu setel saja."},
+{n:"Uang tunai",i:"💵",t:"u",w:"Berguna saat ATM dan jaringan tidak tersedia."},
+{n:"Hand sanitizer",i:"🧴",t:"u",w:"Membantu menjaga kebersihan."},
+{n:"Selimut tipis",i:"🧣",t:"u",w:"Menghangatkan saat di pengungsian."},
+{n:"Peluit",i:"📣",t:"u",w:"Memberi tanda jika terjebak."},
+{n:"Televisi",i:"📺",t:"x",w:"Berat, butuh listrik, tidak membantu evakuasi."},
+{n:"Konsol game",i:"🎮",t:"x",w:"Hiburan boleh nanti, keselamatan dulu."},
+{n:"Lukisan",i:"🖼️",t:"x",w:"Besar dan memakan tempat."},
+{n:"Sofa",i:"🛋️",t:"x",w:"Mustahil dibawa lari."},
+{n:"Sepatu hak",i:"👠",t:"x",w:"Menyulitkan berjalan di jalan berabu."},
+{n:"Gitar",i:"🎸",t:"x",w:"Menghambat gerak saat mengungsi."},
+{n:"Kipas angin",i:"🌀",t:"x",w:"Butuh listrik dan tidak penting."}
+];
+var LV=[
+{name:"Waspada",time:30,show:12,min:40},
+{name:"Siaga",time:22,show:15,min:55},
+{name:"Awas",time:16,show:18,min:65}
+];
+var TIPS=["Gunakan masker saat abu turun, dan ikuti arahan BPBD serta PVMBG.","Tutup rapat jendela dan lindungi sumber air dari abu.","Kenali jalur evakuasi dan titik kumpul sejak sebelum bencana.","Siapkan tas siaga di dekat pintu, isi ulang dan cek tiap 6 bulan."];
+var lvl=0,pool=[],bag=[],left=0,timer=null,tot=0;
+function $(i){return document.getElementById(i)}
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});$(id).classList.add("on")}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(l){
+  lvl=l;var c=LV[l];
+  var ess=shuffle(ITEMS.filter(function(x){return x.t=="e"})).slice(0,8);
+  var rest=shuffle(ITEMS.filter(function(x){return x.t!="e"})).slice(0,c.show-8);
+  pool=shuffle(ess.concat(rest));bag=[];left=c.time;
+  $("lv").textContent="Level "+(l+1)+": "+c.name;
+  show("s-game");draw();
+  clearInterval(timer);
+  timer=setInterval(function(){
+    left-=0.25;if(left<=0){left=0;finish();return}
+    upd();
+  },250);
+  upd();
+}
+function upd(){
+  var c=LV[lvl];
+  $("tm").textContent="⏱ "+Math.ceil(left)+"s";
+  $("lava").style.width=((1-left/c.time)*100)+"%";
+  $("st").textContent="Skor "+score();
+}
+function score(){return bag.reduce(function(s,x){return s+(x.t=="e"?10:x.t=="u"?4:-6)},0)}
+function draw(){
+  var g=$("grid");g.innerHTML="";
+  pool.forEach(function(it,k){
+    var d=document.createElement("div");d.className="item";
+    d.innerHTML="<b>"+it.i+"</b>"+it.n;
+    d.onclick=function(){add(k)};
+    g.appendChild(d);
+  });
+  var s=$("slots");s.innerHTML="";
+  for(var i=0;i<8;i++){
+    var e=document.createElement("div");e.className="slot";
+    if(bag[i]){e.classList.add("f");e.textContent=bag[i].i;(function(n){e.onclick=function(){rem(n)}})(i)}
+    s.appendChild(e);
+  }
+  $("cnt").textContent=bag.length+"/8";
+  upd();
+}
+function add(k){
+  if(bag.length>=8){var b=$("bag");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}return}
+  bag.push(pool.splice(k,1)[0]);draw();
+}
+function rem(n){pool.push(bag.splice(n,1)[0]);draw()}
+function finish(){
+  clearInterval(timer);
+  var c=LV[lvl];
+  var ne=bag.filter(function(x){return x.t=="e"}).length;
+  var bonus=Math.round(left*1.5)+(ne>=6?10:0);
+  tot=score()+bonus;
+  var ok=tot>=c.min;
+  $("etitle").textContent=ok?"Selamat, kamu selamat! 🎉":"Belum aman, coba lagi 🌋";
+  $("esum").textContent="Skor "+tot+" (bonus waktu dan kelengkapan "+bonus+"). Target level ini: "+c.min+". Barang penting di tas: "+ne+" dari 8 yang muncul.";
+  var r=$("res");r.innerHTML="";
+  if(!bag.length)r.innerHTML="<div class=row>Tasmu kosong. Isi barang penting dulu!</div>";
+  bag.forEach(function(x){
+    var cl=x.t=="x"?"badc":"good",lab=x.t=="e"?"+10 Penting":x.t=="u"?"+4 Berguna":"-6 Tidak perlu";
+    r.innerHTML+="<div class=row><span>"+x.i+"</span><div><b>"+x.n+"</b><em>"+x.w+"</em></div><div class='tag "+cl+"'>"+lab+"</div></div>";
+  });
+  var miss=pool.filter(function(x){return x.t=="e"});
+  miss.forEach(function(x){
+    r.innerHTML+="<div class=row><span>"+x.i+"</span><div><b>"+x.n+" (tertinggal)</b><em>"+x.w+"</em></div><div class='tag badc'>Terlewat</div></div>";
+  });
+  $("etip").textContent="💡 "+TIPS[Math.floor(Math.random()*TIPS.length)];
+  var nb=$("nbtn");
+  if(ok&&lvl<LV.length-1){nb.textContent="Lanjut ke Level "+(lvl+2);nb.onclick=function(){start(lvl+1)}}
+  else if(ok){nb.textContent="Kamu Tamat! Main Lagi";nb.onclick=function(){start(0)}}
+  else{nb.textContent="Ulangi Level";nb.onclick=function(){start(lvl)}}
+  show("s-end");
+}
+</script>
+</body>
+</html>

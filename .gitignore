@@ -1,0 +1,25 @@
+# Development & Temporary
+.grok/
+.rtk/
+.codegraph/
+.codebase-memory/
+.vscode/
+graphify-out/
+Zzz/
+apk-vulkara/*
+@agents/
+
+# Local Libraries & Dependencies
+library/
+node_modules/
+dist/
+build/
+OmniRoute/
+
+# Config & Agent Metadata
+CLAUDE.md
+GEMINI.md
+NAMESERVER.txt
+PRIVASI/
+
+*.zip

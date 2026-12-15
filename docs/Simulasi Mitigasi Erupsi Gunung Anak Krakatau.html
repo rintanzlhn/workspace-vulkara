@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulasi Mitigasi Erupsi Gunung Anak Krakatau</title>
+<meta name="claude:search" content="Animasi simulasi interaktif tentang kesiapsiagaan erupsi Gunung Anak Krakatau di pesisir Lampung. Pemain mengetuk benda dan tempat di dalam adegan untuk menuntun dua tokoh, Rintan dan Rizal, dari status Waspada, Siaga, erupsi, evakuasi, sampai pemulihan. Gaya ilustrasi kartun dengan kapal nelayan, abu vulkanik, dan titik kumpul.">
+<style>
+:root{--bg:#f3f5f4;--ink:#16252b;--mut:#51636a;--card:#ffffff;--line:#cdd8d6;--acc:#0f5c73;--accink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a1e;--ink:#e6eeee;--mut:#9db0b3;--card:#17262b;--line:#2c4047;--acc:#6cc3dc;--accink:#0b1a1f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:4px 0 2px;line-height:1.25}
+.sub{color:var(--mut);margin:0 0 12px;font-size:.92rem}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);--sky:#8fc5e8;--sea:#2d7fa3}
+.stage svg{display:block;width:100%;height:auto}
+.stage[data-lv="1"]{--sky:#bcd0a9;--sea:#2b768f}
+.stage[data-lv="2"]{--sky:#e0a56a;--sea:#2a6a80}
+.stage[data-lv="3"]{--sky:#74696a;--sea:#27535f}
+#skyr{fill:var(--sky);transition:fill 1.2s}
+#sear{fill:var(--sea);transition:fill 1.2s}
+.badge{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:999px;font-weight:700;font-size:.85rem;background:#fff;color:#16252b;border:2px solid #2e8b57;transition:border-color .6s;z-index:2}
+.stage[data-lv="1"] .badge{border-color:#d4a017}.stage[data-lv="2"] .badge{border-color:#e07b22}.stage[data-lv="3"] .badge{border-color:#c0392b}
+.plume{transition:transform 1.6s}
+.stage[data-lv="0"] .plume{transform:translate(620px,150px) scale(.2)}
+.stage[data-lv="1"] .plume{transform:translate(620px,150px) scale(.55)}
+.stage[data-lv="2"] .plume{transform:translate(620px,150px) scale(.9)}
+.stage[data-lv="3"] .plume{transform:translate(620px,150px) scale(1.7)}
+.plume circle{fill:#9a9a9a;animation:rise 3.2s infinite ease-out;transform-box:fill-box;transform-origin:center}
+.plume circle:nth-child(2){animation-delay:.8s}.plume circle:nth-child(3){animation-delay:1.6s}.plume circle:nth-child(4){animation-delay:2.4s}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:.9}100%{transform:translateY(-70px) scale(2);opacity:0}}
+.glow{fill:#ff7a1a;opacity:0;transition:opacity .6s}
+.stage[data-lv="3"] .glow{opacity:.9;animation:fl .5s infinite alternate}
+@keyframes fl{to{opacity:.4}}
+.ring{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:8 6;opacity:0;transition:opacity .8s}
+.stage[data-lv="1"] .r2,.stage[data-lv="2"] .r5,.stage[data-lv="3"] .r5{opacity:.95}
+.rl{fill:#fff;font-size:13px;font-weight:700;opacity:0;transition:opacity .8s}
+.stage[data-lv="1"] .l2,.stage[data-lv="2"] .l5,.stage[data-lv="3"] .l5{opacity:1}
+.boat{transition:transform 2.4s ease-in-out}
+.stage[data-boat="home"] .boat{transform:translate(268px,326px)}
+.stage[data-boat="safe"] .boat{transform:translate(335px,286px)}
+.stage[data-boat="danger"] .boat{transform:translate(565px,262px)}
+.wave{fill:none;stroke:#fff;stroke-opacity:.35;stroke-width:2;animation:wv 4s infinite linear}
+@keyframes wv{to{transform:translateX(-60px)}}
+#ash circle{fill:#d8d2cb;opacity:0}
+.stage[data-ash="1"] #ash circle{animation:fall var(--d) infinite linear;animation-delay:var(--w)}
+@keyframes fall{0%{transform:translateY(-20px);opacity:0}10%{opacity:.85}100%{transform:translateY(380px);opacity:.6}}
+.stage[data-n="1"] .fm{display:none}
+.roofash{opacity:0;transition:opacity 1s;fill:#cfc9c2}.stage[data-roof="1"] .roofash{opacity:.95}
+.win{fill:#35505a;transition:fill .8s}.stage[data-light="1"] .win{fill:#ffd45e}
+.route{fill:none;stroke:#ffe066;stroke-width:3;stroke-dasharray:7 6;opacity:0;transition:opacity .8s}.stage[data-route="1"] .route{opacity:1}
+.npc{opacity:0;transition:opacity .6s}.stage[data-k="1"] #kades,.stage[data-p="1"] #petugas{opacity:1}
+.c{transition:transform 2.4s ease-in-out,opacity .6s}
+.lg{transform-box:fill-box;transform-origin:50% 0}
+.c.walk .l1{animation:st .3s infinite alternate}.c.walk .l2{animation:st .3s infinite alternate-reverse}
+@keyframes st{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.c.walk .bob{animation:bb .3s infinite alternate}@keyframes bb{to{transform:translateY(-2px)}}
+.mo,.sw,.ck,.gm,.gg,.bag{display:none}
+.c[data-m="s"] .ms,.c[data-m="w"] .mw,.c[data-m="c"] .mc{display:inline}
+.c[data-m="w"] .sw{display:inline}.c[data-m="c"] .ck{display:inline}
+.stage[data-gear~="bag"] .pc .bag{display:inline}
+.stage[data-gear~="mask"] .pc .gm{display:inline}.stage[data-gear~="mask"] .pc .mo{display:none}
+.stage[data-gear~="goggles"] .pc .gg{display:inline}
+.chip{cursor:pointer}
+.chip rect{fill:#fff;stroke:#0f5c73;stroke-width:2.5;animation:pl 1.6s infinite}
+.chip text{font:700 13px "Trebuchet MS",sans-serif;fill:#16252b}
+.chip:hover rect,.chip:focus rect{fill:#e6f4f8}.chip:focus{outline:none}.chip:focus rect{stroke:#e07b22;stroke-width:4}
+@keyframes pl{50%{stroke-width:5;stroke-opacity:.5}}
+.chip.gone{opacity:0;transition:opacity .4s;pointer-events:none}
+.shake{animation:sk .4s}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.panel{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.prog{display:flex;gap:5px;margin-bottom:12px}.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--acc)}
+.say{display:flex;gap:12px;align-items:flex-start}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#e8739a}
+.who{font-weight:700;color:var(--acc);margin:0;font-size:.9rem}
+.q{margin:2px 0 0;font-size:1.02rem}
+.mis{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--bg);color:var(--mut);font-size:.9rem}
+@media all{.c.talk .bob{animation:tk .22s infinite alternate}}@keyframes tk{to{transform:translateY(-3px)}}
+.vc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.vc button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;font-size:.9rem;font-weight:600}.vc button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.go{margin-top:12px;padding:10px 20px;border-radius:10px;border:0;background:var(--acc);color:var(--accink);font-weight:700}
+.go:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ul{padding-left:20px;margin:8px 0}
+.note{color:var(--mut);font-size:.85rem;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Simulasi Mitigasi Erupsi Gunung Anak Krakatau</h1>
+<p class="sub">Bantu Rintan dan Rizal menghadapi naiknya status gunung. Ketuk benda atau tempat yang bergerak di dalam animasi. Isi adegan disusun dari wawancara BPBD Provinsi Lampung.</p>
+
+<div class="stage" id="stage" data-lv="0" data-boat="safe" data-ash="0">
+<div class="badge" id="badge">Normal (Level I)</div>
+<svg viewBox="0 0 800 360" role="group" aria-label="Animasi pantai, rumah warga, kapal nelayan, dan Gunung Anak Krakatau">
+<rect id="skyr" width="800" height="200"/>
+<rect id="sear" y="195" width="800" height="165"/>
+<g><path class="wave" d="M-60,230 q15,-8 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0"/><path class="wave" d="M-30,340 q15,-8 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0"/></g>
+<ellipse cx="620" cy="236" rx="110" ry="14" fill="#5b6b4f"/>
+<path d="M535,236 L610,150 L632,150 L706,236 Z" fill="#4a4540"/>
+<circle class="glow" cx="621" cy="152" r="14"/>
+<g class="plume"><circle r="16"/><circle r="16"/><circle r="16"/><circle r="16"/></g>
+<ellipse class="ring r2" cx="620" cy="236" rx="110" ry="26"/><ellipse class="ring r5" cx="620" cy="236" rx="250" ry="58"/>
+<text class="rl l2" x="620" y="278" text-anchor="middle">radius larangan 2 km</text>
+<text class="rl l5" x="620" y="305" text-anchor="middle">radius larangan 5 km</text>
+<path d="M0,360 L0,210 L90,205 L190,235 Q235,290 215,360 Z" fill="#7a9a5a"/>
+<path d="M0,212 Q0,122 70,130 Q122,140 132,207 Z" fill="#5f8447"/>
+<line x1="70" y1="130" x2="70" y2="100" stroke="#333" stroke-width="2"/><path d="M70,100 l30,8 l-30,8z" fill="#e8b020"/>
+<text x="6" y="92" font-size="12" font-weight="700" fill="#fff">Titik kumpul</text>
+<path d="M215,306 h78 v8 h-78z" fill="#a8825a"/>
+<g fill="#e9dcc4"><rect x="25" y="268" width="38" height="28"/><rect x="85" y="272" width="38" height="28"/><rect x="145" y="270" width="36" height="28"/></g>
+<g fill="#a5472f"><path d="M20,268 l24,-16 l24,16z"/><path d="M80,272 l24,-16 l24,16z"/><path d="M140,270 l23,-16 l23,16z"/></g>
+<g class="roofash"><path d="M20,268 l24,-16 l24,16z"/><path d="M80,272 l24,-16 l24,16z"/><path d="M140,270 l23,-16 l23,16z"/></g>
+<g class="win"><rect x="32" y="276" width="9" height="9"/><rect x="48" y="276" width="9" height="9"/><rect x="92" y="280" width="9" height="9"/><rect x="152" y="278" width="9" height="9"/></g>
+<rect x="104" y="284" width="12" height="16" fill="#6d4a2b"/>
+<path class="route" d="M150,338 Q50,300 70,208"/>
+<g class="boat"><path d="M-22,0 h44 l-8,12 h-28z" fill="#8a5a2b"/><line x1="0" y1="0" x2="0" y2="-30" stroke="#333" stroke-width="2"/><path d="M2,-30 l16,22 h-16z" fill="#fff"/><g class="fm"><circle cx="-10" cy="-9" r="4.5" fill="#c68e5f"/><rect x="-14" y="-5" width="9" height="6" rx="2" fill="#e0a020"/></g></g>
+<g id="cast"></g>
+<g id="ash"></g>
+<g id="chips"></g>
+</svg>
+</div>
+
+<section class="panel" aria-live="polite">
+<div class="prog" id="prog"></div>
+<div class="say"><div class="av" id="av">R</div><div><p class="who" id="who"></p><p class="q" id="q"></p></div></div>
+<p class="mis" id="mis"></p>
+<button class="go" id="go" hidden>Lanjut</button>
+</section>
+<div class="vc"><button type="button" id="vt" aria-pressed="true">🔊 Suara aktif</button><button type="button" id="vr">▶ Ulangi suara</button></div>
+<p class="note">Suara karakter memakai suara bawaan browser dan perangkatmu. Untuk suara wanita berbahasa Indonesia yang paling jelas, gunakan Chrome atau Edge. Simulasi edukasi, bukan pengganti arahan resmi. Status dan radius gunung ditetapkan PVMBG dan bisa berubah. Cek MAGMA Indonesia untuk status terbaru dan ikuti arahan BPBD serta pemerintah daerah.</p>
+</main>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)},stage=$('stage');
+function mk(id,o){
+var mo='stroke="#7a2b2b" fill="none" stroke-width="1.6" stroke-linecap="round"';
+return '<g class="c '+(o.pc?'pc':'')+'" id="'+id+'" data-m="s"><g class="f" transform="scale(.7)"><ellipse rx="17" ry="4" fill="rgba(0,0,0,.25)"/><g class="bob">'+(o.back||'')+
+'<g class="lg l1"><rect x="-8" y="-20" width="7" height="20" rx="3" fill="'+o.pants+'"/></g><g class="lg l2"><rect x="1" y="-20" width="7" height="20" rx="3" fill="'+o.pants+'"/></g>'+
+'<rect class="bag" x="-19" y="-46" width="11" height="26" rx="4" fill="#d9442f"/>'+
+'<rect x="-17" y="-42" width="7" height="20" rx="3.5" fill="'+o.hood+'"/><rect x="10" y="-42" width="7" height="20" rx="3.5" fill="'+o.hood+'"/>'+
+'<rect x="-12" y="-46" width="24" height="30" rx="9" fill="'+o.hood+'"/>'+(o.vest||'')+'<ellipse cx="0" cy="-45" rx="13" ry="5" fill="'+o.hood2+'"/>'+
+'<circle cx="-13.5" cy="-21" r="3.5" fill="'+o.skin+'"/><circle cx="13.5" cy="-21" r="3.5" fill="'+o.skin+'"/>'+
+'<circle cy="-58" r="15" fill="'+o.skin+'"/><circle cx="-9" cy="-52" r="3" fill="#f08a8a" opacity=".45"/><circle cx="9" cy="-52" r="3" fill="#f08a8a" opacity=".45"/>'+
+'<circle cx="-5" cy="-57" r="2.4" fill="#222"/><circle cx="5" cy="-57" r="2.4" fill="#222"/><circle cx="-4.2" cy="-57.8" r=".8" fill="#fff"/><circle cx="5.8" cy="-57.8" r=".8" fill="#fff"/>'+
+'<path class="mo ms" d="M-3.5,-50 q3.5,4 7,0" '+mo+'/><path class="mo mw" d="M-3.5,-48 q3.5,-3.5 7,0" '+mo+'/><ellipse class="mo mc" cy="-48.5" rx="2.6" ry="3" fill="#7a2b2b"/>'+
+'<g class="gm"><path d="M-8.5,-54 h17 q0,9 -8.5,10 q-8.5,-1 -8.5,-10z" fill="#e8f1f3" stroke="#9db5bb" stroke-width=".8"/></g>'+
+'<g class="gg"><circle cx="-5.5" cy="-57" r="5.2" fill="rgba(130,210,255,.45)" stroke="#2d6a4f" stroke-width="1.6"/><circle cx="5.5" cy="-57" r="5.2" fill="rgba(130,210,255,.45)" stroke="#2d6a4f" stroke-width="1.6"/><path d="M-10.7,-57 h-4 M10.7,-57 h4" stroke="#2d6a4f" stroke-width="1.6"/></g>'+
+(o.front||'')+'<path class="sw" d="M14,-66 q-3,5 0,7 q3,-2 0,-7z" fill="#7cc4ee"/></g></g><text class="ck" x="16" y="-52" font-size="12" font-weight="700" fill="#fff" stroke="#333" stroke-width=".5" paint-order="stroke">uhuk!</text></g>';
+}
+$('cast').innerHTML=
+mk('nelayan',{hood:'#e0a020',hood2:'#b8801a',pants:'#3a4a5a',skin:'#c68e5f',front:'<path d="M-21,-66 Q0,-90 21,-66z" fill="#d8b46a" stroke="#a8843a" stroke-width="1"/>'})+
+mk('kades',{hood:'#8a5a2b',hood2:'#6d4520',pants:'#333',skin:'#d9a679',front:'<rect x="-13" y="-77" width="26" height="11" rx="3" fill="#161616"/><path d="M-6,-49 q6,-3 12,0" stroke="#222" stroke-width="2" fill="none"/>'})+
+mk('petugas',{hood:'#2b5fa0',hood2:'#1f4a80',pants:'#233',skin:'#e0b48c',vest:'<rect x="-12" y="-44" width="24" height="26" rx="8" fill="#f28a1d"/><rect x="-12" y="-33" width="24" height="3" fill="#fff6c8"/>',front:'<path d="M-15,-62 Q0,-84 15,-62z" fill="#f2c200"/>'})+
+mk('rizal',{pc:1,hood:'#3f7fc0',hood2:'#2e639b',pants:'#2f3d57',skin:'#f0c29c',front:'<path d="M-15,-60 L-12,-74 L-6,-68 L-2,-78 L3,-69 L9,-76 L11,-66 L15,-60 Q8,-66 0,-65 Q-8,-65 -15,-60z" fill="#2a1d16"/>'})+
+mk('rintan',{pc:1,hood:'#e8739a',hood2:'#c4547a',pants:'#3b4a6b',skin:'#f2c9a5',back:'<circle cy="-58" r="16.5" fill="#1d1a1f"/><ellipse cx="18" cy="-52" rx="5" ry="11" fill="#1d1a1f"/>',front:'<path d="M-15,-60 Q-8,-77 5,-72 Q15,-70 15,-60 Q8,-68 -2,-66 Q-9,-64 -15,-60z" fill="#1d1a1f"/><circle cx="-9" cy="-68" r="2.6" fill="#ffd34d"/>'});
+var ash=$('ash'),k,c;
+for(k=0;k<44;k++){c=document.createElementNS(NS,'circle');c.setAttribute('cx',Math.round(Math.random()*800));c.setAttribute('r',2+Math.random()*2.5);c.style.setProperty('--d',(2.5+Math.random()*2.5).toFixed(1)+'s');c.style.setProperty('--w',(-Math.random()*5).toFixed(1)+'s');ash.appendChild(c)}
+
+var B={n:0,lv:0,ash:0,boat:'safe',r:[85,335],z:[130,338],k:0,p:0,hid:0,roof:0,light:0,route:0,bag:0,wear:0,mr:'s',mz:'s'};
+var G={},names=['Normal (Level I)','Waspada (Level II)','Siaga (Level III)','Siaga (Level III), erupsi'];
+var POS={nelayan:[252,306],kades:[185,338],petugas:[108,212]},timers={};
+function place(id,p,hid){var e=$(id),o=e._p,f=e.firstChild;
+if(o&&(o[0]!==p[0]||o[1]!==p[1])){f.setAttribute('transform','scale('+((p[0]<o[0]?-1:1)*.7)+' .7)');e.classList.add('walk');clearTimeout(timers[id]);timers[id]=setTimeout(function(){e.classList.remove('walk');f.setAttribute('transform','scale(.7 .7)')},2500)}
+e.style.transform='translate('+p[0]+'px,'+p[1]+'px)';e.style.opacity=hid?0:1;e._p=p.slice()}
+function render(){
+var d=stage.dataset;d.lv=G.lv;d.boat=G.boat;d.ash=G.ash;d.k=G.k;d.n=G.n;d.p=G.p;d.roof=G.roof;d.light=G.light;d.route=G.route;
+d.gear=(G.bag?'bag ':'')+(G.wear?'mask goggles':'');
+$('badge').textContent=names[G.lv];
+place('rintan',G.r,G.hid);place('rizal',G.z,G.hid);place('nelayan',POS.nelayan,!G.n);place('kades',POS.kades,!G.k);place('petugas',POS.petugas,!G.p);
+$('rintan').dataset.m=G.mr;$('rizal').dataset.m=G.mz}
+function set(o){for(var x in o)G[x]=o[x];render()}
+function later(f,ms){setTimeout(f,ms)}
+
+var AV={'Pak Nelayan':['N','#c68e5f'],Rintan:['R','#e8739a'],Rizal:['Z','#3f7fc0'],'Pak Kades':['K','#8a5a2b'],'Petugas BPBD':['B','#e07b22']};
+var VO=true,synth=window.speechSynthesis,voices=[],spk=0,curEnd=null,last={w:'Rintan',t:''};
+var TK={'Rintan':'rintan','Rizal':'rizal','Pak Kades':'kades','Petugas BPBD':'petugas','Pak Nelayan':'nelayan'},PIT={'Rintan':1.2,'Rizal':1.15,'Pak Kades':1.05,'Petugas BPBD':1.1,'Pak Nelayan':1.05};
+function loadV(){voices=synth?synth.getVoices():[]}
+if(synth){loadV();synth.onvoiceschanged=loadV}
+function pickV(){var id=voices.filter(function(v){return /^id([-_]|$)/i.test(v.lang)}),f=id.filter(function(v){return !/\bmale\b|andika|pria|laki/i.test(v.name)});
+return f.find(function(v){return /gadis|damayanti|google|female|wanita|indah|ayu|siti/i.test(v.name)})||f[0]||id[0]||null}
+function pron(s){return s.replace(/\.(\s|$)/g,'!$1').replace(/PVMBG/g,'P V M B G').replace(/BPBD/g,'B P B D').replace(/BNPB/g,'B N P B').replace(/BMKG/g,'B M K G').replace(/\bWA\b/g,'W A').replace(/(\d+)\s*km/g,'$1 kilometer')}
+function stopTalk(){Array.prototype.forEach.call(document.querySelectorAll('.c.talk'),function(e){e.classList.remove('talk')})}
+function speak(w,s,cb){
+var tk=++spk,fin=0,wd;stopTalk();
+var end=function(){if(fin||tk!==spk)return;fin=1;clearTimeout(wd);curEnd=null;stopTalk();if(cb)cb()};
+if(!VO||!synth){if(cb)setTimeout(end,0);return}
+curEnd=end;synth.cancel();
+var el=$(TK[w]);if(el)el.classList.add('talk');
+var parts=(pron(s).match(/[^.!?]+[.!?]*/g)||[s]).map(function(x){return x.trim()}).filter(Boolean),i=0,v=pickV();
+wd=setTimeout(end,s.length*130+5000);
+function next(){if(tk!==spk)return;if(i>=parts.length){end();return}
+var u=new SpeechSynthesisUtterance(parts[i++]);u.lang='id-ID';if(v)u.voice=v;u.rate=1.22;u.pitch=PIT[w]||1.15;u.volume=1;u.onend=next;u.onerror=next;synth.speak(u)}
+setTimeout(next,90)}
+var OK=['Benar!','Benar sekali!','Betul, itu benar!'],NO=['Salah, ya!','Eits, itu salah!','Wah, itu salah!'];
+function say(w,s,v,cb,mute){
+var pre=v===1?OK[Math.floor(Math.random()*OK.length)]+' ':v===0?NO[Math.floor(Math.random()*NO.length)]+' ':'';
+$('who').textContent=w+(v===1?'  ✅ Benar':v===0?'  ❌ Salah':'');$('q').textContent=pre+s;
+var a=AV[w]||AV.Rintan;$('av').textContent=a[0];$('av').style.background=a[1];
+last={w:w,t:pre+s};
+if(mute){if(cb)cb();return}
+speak(w,pre+s,cb)}
+var busy=0,curMis='';
+function lock(){busy=1;$('go').hidden=true;$('mis').textContent='🔊 Karakter sedang menjelaskan. Tunggu sampai selesai.'}
+function unlock(){busy=0;$('mis').textContent=curMis}
+function jolt(){stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake')}
+var FX={
+boat:function(){set({boat:'danger'});later(function(){set({boat:'safe'})},3000)},
+cough:function(){var a=G.ash,m=[G.mr,G.mz];set({ash:1,mr:'c',mz:'c'});jolt();later(function(){set({ash:a,mr:m[0],mz:m[1]})},2800)},
+walk:function(){var z=G.z;set({z:[262,336],mz:'w'});later(function(){set({z:z,mz:'s'})},3000)},
+worry:function(){var m=[G.mr,G.mz];set({mr:'w',mz:'w'});jolt();later(function(){set({mr:m[0],mz:m[1]})},2800)}
+};
+
+var CH=[
+{st:{},w:'Rintan',t:'Pagi di pesisir Lampung Selatan. Aku Rintan, dan ini temanku Rizal. Di Bandung, PVMBG memantau Gunung Anak Krakatau setiap saat. Hari ini kami akan mengalami naiknya status gunung.',mis:'Ketuk Mulai untuk memulai.',chips:[],
+ dw:'Rintan',dt:'Ayo kita lihat apa yang terjadi.',btn:'Mulai'},
+{st:{lv:1},w:'Rintan',t:'Status Gunung Anak Krakatau naik ke Waspada. Banyak kabar masuk ke HP kami. Kabar mana yang harus dipegang?',mis:'Ketuk kabar yang tepat di dalam animasi.',
+ chips:[{l:'📢 Pengumuman PVMBG dan BPBD',x:270,y:68,g:1},{l:'💬 Pesan WA tanpa sumber',x:270,y:108,w:'Rintan',s:'Pesan ini tidak punya sumber. Status dan radius ditetapkan PVMBG, jadi kita cek pengumuman resmi.',f:'worry'}],
+ dw:'Rintan',dt:'PVMBG menetapkan status Waspada dan radius aman 2 km dari kawah. BPBD Provinsi Lampung menerima laporannya, lalu meneruskannya ke kabupaten dan kota sebagai himbauan.'},
+{st:{},w:'Rintan',t:'Seorang nelayan masih melaut. Air laut dekat gunung menghangat dan ikan bermunculan. Rizal berseru, perahunya mau diapakan?',mis:'Ketuk untuk menuntun perahu.',
+ chips:[{l:'⚓ Panggil perahu ke dermaga',x:300,y:232,g:1},{l:'🐟 Kejar ikan dekat gunung',x:520,y:332,w:'Rintan',s:'Bahaya! Di radius larangan ada lontaran batu pijar dan abu. Mendekat adalah kesalahan yang paling sering terjadi.',f:'boat'}],
+ dw:'Rintan',dt:'Saat Waspada, nelayan dihimbau tidak berlayar ke sekitar gunung. Warga juga tidak boleh mendekat atau mendaki gunung.',after:{boat:'home'}},
+{st:{n:1},w:'Rintan',t:'Nelayan tadi menepi di dermaga. Rizal ingin tahu kenapa ikan bisa banyak sekali. Ayo kita ngobrol dengannya.',mis:'Ketuk 2 pertanyaan untuk Pak Nelayan (0/2).',need:2,
+ chips:[{l:'💬 Tanyakan alasan ikan banyak',x:170,y:56,g:1,w:'Pak Nelayan',s:'Air laut dekat gunung menghangat, jadi ikan naik ke permukaan. Kelihatannya rezeki, padahal itu tanda gunung sedang aktif.'},{l:'🤝 Ajak nelayan lain ikut menjauh',x:480,y:56,g:1,w:'Pak Nelayan',s:'Akan saya sampaikan ke sesama nelayan. Persoalan ini juga berkaitan dengan Dinas Perikanan dan Kelautan.'}],
+ dw:'Pak Nelayan',dt:'Terima kasih sudah mengingatkan. Mulai sekarang saya tidak mendekati gunung dan saya ajak teman-teman nelayan ikut menjauh.'},
+{st:{n:0},w:'Rintan',t:'Sebelum erupsi, keluarga kami harus siap. Ayo kumpulkan perlengkapan.',mis:'Ketuk 4 benda persiapan (0/4).',need:4,
+ chips:[{l:'🎒 Tas siaga',x:90,y:56,g:1,w:'Rintan',s:'Tas siaga berisi kebutuhan penting keluarga.',set:{bag:1}},{l:'😷 Masker',x:225,y:56,g:1,w:'Rintan',s:'Masker melindungi napas dari abu halus.'},{l:'🥽 Kacamata',x:350,y:56,g:1,w:'Rintan',s:'Kacamata pelindung menjaga mata dari abu.'},{l:'🗺️ Jalur evakuasi',x:500,y:56,g:1,w:'Rintan',s:'Kami mengenali jalur evakuasi dan titik kumpul sebelum erupsi.',set:{route:1}}],
+ dw:'Rintan',dt:'Siap. Tas siaga, masker, kacamata, serta jalur dan titik kumpul sudah kami kenali. Pedoman BNPB menganjurkan hal yang sama.'},
+{st:{lv:2,k:1},w:'Rintan',t:'Status naik ke Siaga dan radius larangan melebar menjadi 5 km. Rizal penasaran ingin melihat gunung dari dekat.',mis:'Ketuk tindakan yang tepat.',
+ chips:[{l:'🧑‍🌾 Dengar arahan Pak Kades',x:225,y:68,g:1},{l:'🌋 Mendaki untuk melihat gunung',x:490,y:75,w:'Rintan',s:'Jangan, Rizal! Mendekat dan mendaki saat status naik itu berbahaya.',f:'walk'}],
+ dw:'Pak Kades',dt:'Dengarkan arahan BPBD. Tetap tenang, kapal tidak boleh mendekati radius larangan, dan kita siap evakuasi bila status naik lagi.'},
+{st:{lv:3,ash:1,k:0,wear:1},w:'Rintan',t:'Gunung erupsi! Abu halus mulai turun. Belum ada perintah evakuasi.',mis:'Ketuk tempat yang tepat untuk berlindung.',
+ chips:[{l:'🏠 Masuk dan tetap di dalam rumah',x:190,y:68,g:1},{l:'📸 Nonton erupsi di pantai',x:470,y:68,w:'Rintan',s:'Uhuk! Abu halus bisa masuk ke napas dan mengiritasi mata. Jangan keluar tanpa perlu.',f:'cough'}],
+ dw:'Rintan',dt:'Tanpa perintah evakuasi, kita tetap di dalam ruangan dan menutup pintu serta jendela. Bila harus keluar, pakai masker dan kacamata.',after:{r:[104,302],z:[114,302]},late:[2500,{hid:1,light:1}]},
+{st:{hid:0,light:0},w:'Rintan',t:'Terdengar pengumuman petugas: evakuasi! Kami membawa tas siaga.',mis:'Ketuk arah yang tepat.',
+ chips:[{l:'🚩 Ikuti jalur ke titik kumpul',x:210,y:60,g:1},{l:'🏠 Ambil barang-barang lagi',x:480,y:60,w:'Rintan',s:'Tinggalkan, Rizal! Keselamatan lebih penting daripada barang.',f:'worry'}],
+ dw:'Rintan',dt:'Kami mengikuti jalur evakuasi ke titik kumpul sesuai arahan petugas.',after:{r:[60,200],z:[92,204]}},
+{st:{lv:2,ash:0,p:1},w:'Rintan',t:'Erupsi mereda. Tetapi apakah kami sudah boleh pulang?',mis:'Ketuk tindakan yang tepat.',
+ chips:[{l:'👷 Tunggu konfirmasi petugas BPBD',x:220,y:60,g:1},{l:'🏠 Pulang sekarang',x:470,y:60,w:'Rintan',s:'Tunggu dulu. Hujan abu berhenti belum tentu aman.',f:'worry'}],
+ dw:'Petugas BPBD',dt:'Kondisi aman mengacu pada status dan rekomendasi PVMBG. BPBD bersama pemerintah daerah mengoordinasikan kepulangan warga. Sekarang kalian boleh pulang.',after:{r:[85,335],z:[130,338],roof:1,light:0},post:{p:0}},
+{st:{},w:'Rintan',t:'Kami pulang. Atap dan halaman tertutup abu.',mis:'Ketuk cara membersihkan yang tepat.',
+ chips:[{l:'🪣 Basahi abu dulu',x:160,y:60,g:1},{l:'🧹 Sapu abu kering',x:340,y:60,w:'Rintan',s:'Uhuk! Abu kering beterbangan dan masuk ke napas.',f:'cough'}],
+ dw:'Rintan',dt:'Abu dibersihkan dalam keadaan basah supaya tidak beterbangan. Kami memakai masker dan kacamata, tidak mengucek mata, dan menutup air serta makanan.',after:{roof:0}},
+{st:{mz:'c'},w:'Rintan',t:'Rizal mulai batuk dan matanya terasa perih.',mis:'Ketuk tempat yang tepat.',
+ chips:[{l:'🏥 Periksa ke puskesmas',x:200,y:60,g:1}],
+ dw:'Rintan',dt:'Bila muncul sesak napas atau iritasi, segera ke puskesmas. Setelah itu kami tetap memantau kabar dari BPBD dan BMKG.',after:{lv:0,mz:'s',wear:0,route:0},btn:'Lihat rangkuman'}
+];
+var pr=$('prog');CH.forEach(function(){pr.appendChild(document.createElement('i'))});
+var n=0,need=0,total=0,locked=0;
+function dots(){Array.prototype.forEach.call(pr.children,function(e,i){e.className=i<=n?'on':''})}
+function enter(i){
+n=i;var c=CH[i];dots();$('go').hidden=true;locked=0;
+busy=0;curMis=c.mis;set(c.st);say(c.w,c.t,null,null,i===0);$('mis').textContent=c.mis;
+total=need=c.need||(c.chips.length?1:0);
+var g=$('chips');g.innerHTML='';
+c.chips.forEach(function(x){mkchip(x,c)});
+if(!c.chips.length){$('mis').textContent='';var b=$('go');b.textContent=c.btn;b.hidden=false}}
+function mkchip(x,c){
+var w=Math.max(110,x.l.length*7+34),cx=Math.max(w/2+6,Math.min(794-w/2,x.x)),e=document.createElementNS(NS,'g');
+e.setAttribute('class','chip');e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-label',x.l);e.setAttribute('transform','translate('+cx+','+x.y+')');
+e.innerHTML='<rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="30" rx="15"/><text y="5" text-anchor="middle">'+x.l+'</text>';
+var h=function(){tap(x,c,e)};e.addEventListener('click',h);e.addEventListener('keydown',function(v){if(v.key==='Enter'||v.key===' '){v.preventDefault();h()}});
+$('chips').appendChild(e)}
+function tap(x,c,e){
+if(busy)return;
+if(x.g){e.classList.add('gone');if(x.set)set(x.set);need--;var last=need<=0;
+ if(total>1)curMis=c.mis.replace('(0/'+total+')','('+(total-need)+'/'+total+')');
+ if(x.s){lock();say(x.w,x.s,1,function(){unlock();if(last)finish(c,0)})}
+ else if(last)finish(c,1)}
+else{lock();say(x.w,x.s,0,unlock);if(x.f)FX[x.f]()}}
+function finish(c,v){
+$('chips').innerHTML='';curMis='';lock();
+if(c.after)set(c.after);if(c.late)later(function(){set(c.late[1])},c.late[0]);
+say(c.dw,c.dt,v?1:null,function(){busy=0;$('mis').textContent='';if(c.post)set(c.post);var b=$('go');b.textContent=c.btn||'Lanjut';b.hidden=false})}
+$('go').onclick=function(){
+if(this.dataset.end==='1'){this.dataset.end='';B.r=[85,335];set(B);enter(0);return}
+if(n<CH.length-1)enter(n+1);else ending()};
+function ending(){
+$('chips').innerHTML='';set({lv:0,ash:0,boat:'safe',roof:0,wear:0});
+Array.prototype.forEach.call(pr.children,function(e){e.className='on'});
+say('Rintan','Selesai! Ini pegangan yang kami bawa pulang. Tetap ikuti arahan resmi ya!');
+$('mis').innerHTML='<ul><li>Status dan radius dari PVMBG. BPBD meneruskannya, jadi ikuti sumber resmi.</li><li>Jangan mendekati dan jangan mendaki gunung. Nelayan tetap di luar radius larangan walau ikan banyak.</li><li>Siapkan tas siaga, masker, kacamata, serta kenali jalur dan titik kumpul.</li><li>Saat erupsi tanpa perintah evakuasi, tetap di dalam ruangan. Bila ada perintah, segera ke titik kumpul.</li><li>Pulang setelah ada konfirmasi aman. Bersihkan abu dalam keadaan basah dan periksa kesehatan bila ada keluhan.</li></ul>';
+var b=$('go');b.textContent='Main lagi';b.dataset.end='1';b.hidden=false}
+$('vt').onclick=function(){VO=!VO;this.textContent=VO?'🔊 Suara aktif':'🔇 Suara mati';this.setAttribute('aria-pressed',String(VO));if(!VO){if(synth)synth.cancel();stopTalk();if(curEnd)curEnd()}};
+$('vr').onclick=function(){if(!busy&&VO)speak(last.w,last.t)};
+set(B);enter(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+📌 FORM PENGUMPULAN DATA ORDER APLIKASI @rzkydev666
+
+A. DATA APLIKASI
+Mohon lengkapi data berikut untuk proses pembuatan website:
+
+1. Nama Sistem :
+2. Deskripsi Sistem :
+3. Arsitektur / Teknologi :
+- HTML, CSS, JS, PHP, Database MYSQL
+4. Penerapan Algoritma / Backend : Aplikasi Media Edukasi Bencana Erupsi (Materi, Vidio, Game)
+5. Harga / Paket yang Dipilih : 750k 
+
+B. DATA DIRI PEMESAN
+
+1. Nama Lengkap : Rintan Zulhaini 
+2. NPM : 2311010112
+3. Username Instagram : rintan_zlhn
+4. Email Aktif : rintanz430@gmail.com
+5. Nomor WhatsApp : 085609695298
+6. Kelas Mata Kuliah / Judul Skripsi : PENGEMBANGAN MULTIMEDIA INTERAKTIF SEBAGAI MEDIA EDUKASI MITIGASI BENCANA ERUPSI GUNUNG ANAK KRAKATAU BERBASIS ANDROID MENGGUNAKAN METODE ADDIE 
+7. Nama Dosen Pembimbing (Opsional) :
+8. Alamat : LAMPUNG 
+
+C. KETENTUAN TAMBAHAN
+
+🎨 Logo website disiapkan oleh pemesan
+(dapat dibuat melalui Canva, Photoshop, atau tools desain lainnya)..
+
+🌐 Ketentuan Hosting / Website Online
+Website gratis hosting/online hanya berlaku selama 1 bulan pertama semenjak pemesan membayar DP, dan akan diaktifkan kembali menjelang keperluan sidang. Untuk di luar ketentuan tersebut, silakan tanyakan langsung ke admin.
+
+🔐 Kerahasiaan Data
+Seluruh data pribadi pengguna/pelanggan yang diberikan akan dijaga
+kerahasiaannya sepenuhnya, digunakan hanya untuk keperluan pembuatan
+website, dan tidak akan dibagikan kepada pihak lain tanpa persetujuan
+dari pemesan.
+
+💰 Ketentuan Pembayaran
+* Tahap 1 : DP awal sebesar 50% dari total biaya yang disepakati diterima
+* Tahap 2 : Tambah 20% untuk lakukan revisi setelah sempro
+* Tahap 3 : Tambah 15% menjelang semhas sekaligus biaya hosting saat sidang semhas (admin pasti akan standby saat kalian sidang)
+* Tahap 4 : Tambah 15% / pelunasan sesudah semhas dan revisi akhir hingga tidak ada revisi dari dosen
+
+💳 Pembayaran atas nama Rizky Fahrezi melalui:
+SeaBank : 901130571809
+Shopeepay : 085173200421
+
+📲 Untuk update portofolio dan informasi lainnya,
+silakan follow Instagram:
+👉 @rzkydev666
