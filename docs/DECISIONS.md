@@ -138,3 +138,18 @@ app-vulkara `711270f`, preview vulkara.6666.web.id penanda
 | 5 | Label | Seragam, tidak membedakan tampilan antar perangkat |
 | 6 | Font | Fredoka 500/600/700 judul/tombol/navbar + Nunito isi, keduanya OFL dibundel. Fredoka display rounded khas edukasi; Nunito humanis untuk teks panjang |
 | 7 | Anti-kaku | Penyebab: satu font, thumb emoji pastel datar, bayangan abu tipis, grid sejajar, tanpa gerak. Perbaikan: card bergambar thumbnail asli, gelembung emoji menumpuk, bayangan berwarna, radius 28, animasi masuk berurutan, tekan card mengecil, navbar gradasi + indikator animasi, Kara mengintip, gelembung latar hero |
+
+## 9. Tarik-untuk-menyegarkan + service worker preview 2026-12-17 00:10 WIB
+
+Perintah Rizky: setiap layar ditarik dari atas ke bawah menjadi
+refresh dengan animasi ikon loading. Master app-vulkara `968b68b`,
+preview vulkara.6666.web.id penanda `?v=968b68b`.
+
+| # | Hal | Keputusan |
+|---|---|---|
+| 1 | Layar | Beranda, Video Materi, Daftar Video, Pilih Skenario, Menu Game. Splash/Pemutar/game/simulasi aktif tanpa refresh agar tidak menginterupsi |
+| 2 | Indikator | Pill ikon gunung dalam cincin samudra-lava berputar + tulisan keadaan, bukan spinner Material. Kurangi-gerak: diam tanpa putaran |
+| 3 | Data | Dimuat ulang sungguhan: skor tertinggi (SkorStore), status tersimpan video (file HP), level/titik mulai (DataSimulasi statis, pilihan dipertahankan) |
+| 4 | Isi pendek | Physics AlwaysScrollable, tarikan tetap bekerja; ambang 72px, momentum tanpa jari tidak memicu |
+| 5 | Bahasa | Audit Antislop copywriting+human 00:26 WIB: semua teks wadah bahasa sederhana masyarakat umum, pendek, satu gagasan per kalimat. Contoh: kalimat tiga video awal menjadi "Tiga video pertama sudah siap ditonton. Video lain, ketuk Unduh dulu. Sesudah itu bisa ditonton tanpa internet."; "✓ Tersimpan" menjadi "✓ Siap ditonton"; "Coba Unduh Lagi" menjadi "Coba Lagi"; "Lewati, masuk aplikasi" menjadi "Lewati saja"; catatan kaki simulasi dipersingkat. Isi game/simulasi/video paritas HTML tidak diubah maknanya |
+| 6 | Preview UI lama | Penyebab: service worker Flutter lama di browser menyajikan main.dart.js lama dari Cache Storage (index online-first sehingga server terbukti baru tetapi UI lama). Perbaikan permanen: build `--pwa-strategy=none` (tidak mendaftarkan SW baru, `_flutter.loader.load()` tanpa serviceWorkerSettings), script di index mencabut registrasi SW lama + menghapus Cache Storage lalu reload sekali (penanda sessionStorage, hanya bila ada yang dibersihkan), URL bootstrap dan main.dart.js diberi `?v=<commit>` |

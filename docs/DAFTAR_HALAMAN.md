@@ -48,6 +48,16 @@ Komponen bersama:
 - Kartu HTML: putih radius 12, garis 1dp warna tema, padding 14/12. Varian aksen kiri memakai bilah oranye HTML 4dp di tepi kiri.
 - Pil HUD game: putih radius 20, garis warna tema, teks 14sp satu baris.
 - Layar berisi sedikit elemen dirata-tengahkan vertikal. Layar game: isi di tengah, tombol menempel di bawah.
+- Tarik-untuk-menyegarkan (revisi 2026-12-17): semua layar wadah
+  (Beranda, Video Materi, Daftar Video, Pilih Skenario, Menu Game)
+  bisa ditarik dari atas ke bawah untuk memuat ulang datanya dari
+  sumbernya (skor tertinggi, status tersimpan video). Indikatornya
+  pill putih berisi ikon gunung berapi dalam cincin busur samudra
+  bertitik lava yang berputar, tulisan `Tarik untuk menyegarkan` /
+  `Lepas untuk menyegarkan` / `Menyegarkan…`; kurangi-gerak
+  mematikan putarannya. Layar Splash, Pemutar Video, Tas Siaga,
+  Jalur Aman, dan Simulasi Animasi sengaja tanpa gestur ini agar
+  permainan/simulasi/pemutaran tidak terinterupsi.
 
 ## 3. Daftar halaman
 
