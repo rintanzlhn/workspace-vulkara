@@ -1,8 +1,8 @@
 # DECISIONS VULKARA
 
-Catatan keputusan yang sudah diambil Rizky untuk Vulkara. Tujuannya menghentikan diskusi ulang saat migrasi ke Flutter: keputusan berlabel Beku tidak dibuka kembali tanpa alasan baru dan persetujuan Rizky.
+Catatan keputusan yang sudah diambil Rizky untuk Vulkara. Migrasi ke Flutter selesai dan master beralih pada 2026-12-16; versi Kotlin lama tersimpan di branch `kotlin`. Keputusan berlabel Beku tidak dibuka kembali tanpa alasan baru dan persetujuan Rizky.
 
-**Terakhir diperbarui:** 2026-12-16 19:41 WIB (keputusan migrasi Flutter dari Rizky)
+**Terakhir diperbarui:** 2026-12-16 (migrasi Flutter selesai, master beralih ke Flutter)
 
 ---
 
@@ -21,25 +21,25 @@ Catatan keputusan yang sudah diambil Rizky untuk Vulkara. Tujuannya menghentikan
 | 9 | Pemutar | Putar dari file lokal, layar penuh memaksa landscape tanpa rotate manual, tanpa tombol hapus unduhan | Revisi testing HP Rizky | Posisi putar tidak reset saat rotasi |
 | 10 | List video | Layout mirip YouTube: thumbnail 16:9 kiri, judul dan status teks kecil kanan, badge durasi di thumbnail | Revisi Rizky, kartu lama dinilai jelek | Tanpa kartu putih besar dan pil status |
 | 11 | Simulasi | Alur linear 11 bab Normal, Waspada, Siaga, erupsi, ketuk pilihan, animasi akibat, radius 2 km dan 5 km, titik kumpul, tanpa skor | HTML simulasi asli | Teks bab disalin persis, tidak diringkas |
-| 12 | Suara | Suara karakter TextToSpeech bahasa Indonesia, autoplay tiap bab, mute langsung diam, ulangi membacakan dari awal | HTML memakai suara browser, Kotlin memakai TTS Android | Flutter memakai flutter_tts dengan perilaku sama |
+| 12 | Suara | Suara karakter TextToSpeech bahasa Indonesia, autoplay tiap bab, mute langsung diam, ulangi membacakan dari awal | HTML memakai suara browser | Flutter memakai flutter_tts (id-ID, rate dan pitch per pembicara) dengan perilaku sama |
 | 13 | Tas Siaga | Tas muat 8, waktu terbatas, barang penting dan pengecoh, penjelasan tiap barang, skor +10, +4, -6 plus bonus, skor tidak kumulatif | HTML Tas Siaga asli | Angka level dan target persis HTML |
 | 14 | Jalur Aman | 5 level, 3 nyawa, graf 11 titik dan 16 jalur, garis awan panas turun, rintangan acak, jemput warga bonus tetapi langkah melambat, skor kumulatif | HTML Jalur Aman asli | Pembangkitan jalur wajib menjamin ada rute menang |
 | 15 | Paritas HTML | Logika, data, urutan, skor, timer, nyawa, pengacakan, syarat menang dan kalah, umpan balik, dan teks sama persis HTML. Opening game juga persis HTML | Perintah Rizky saat konversi Kotlin | Bila storyboard bentrok dengan HTML, logika HTML menang dan storyboard disesuaikan |
 | 16 | Skor tertinggi | Dicatat setiap level selesai di kedua game, tidak harus tamat, hanya naik tidak pernah turun | Perintah Rizky 16 Des 2026, menggantikan aturan lama skor saat tamat | Selesai level 1 lalu keluar tetap tampil di menu game |
 | 17 | Penyimpanan | Hanya skor tertinggi dan file video. Tanpa SQLite, Room, akun, admin, kuis | Kebutuhan aplikasi memang sesederhana itu | Detail di DATABASE.md |
 | 18 | Gerakan | Animasi halus mengikuti refresh layar, interpolasi berbasis waktu | Revisi testing HP, gerakan lama patah-patah | Timer permainan tetap tick 0,25 detik, gambarnya yang dihaluskan |
-| 19 | Dua versi | Master Canvas native dan branch webview HTML bisa dipasang berdampingan sebagai pembanding. Branch `kotlin` dibuat dari master `18bc966` sebagai penyimpan versi Kotlin Canvas, branch `webview` tetap | Perintah Rizky 16 Des 2026 | Versi webview skor tidak disimpan, bukan acuan migrasi. Kotlin tidak hilang saat master beralih ke Flutter |
+| 19 | Dua versi | Master sekarang Flutter. Branch `kotlin` (`18bc966`) menyimpan versi Kotlin Canvas sebagai sejarah, branch `webview` (`b430681`) versi pembanding HTML; keduanya berhenti dikembangkan dan tidak dihapus | Perintah Rizky 16 Des 2026 | Versi webview skor tidak disimpan. Kotlin tidak hilang walau master sudah Flutter |
 | 20 | CI/CD | Tiga workflow: testing, build debug, build release. Testing dulu, build hanya bila testing commit sama lulus. Versi otomatis memuat commit | Pola Ruang BK yang sudah terbukti | Keystore dan 4 secret diisi Rizky sendiri, tidak pernah diminta |
 | 21 | Revisi | Setiap revisi memakai skill Antislop dan Superpowers | Perintah Rizky 16 Des 2026 | Sub-skill Antislop dipilih sesuai jenis revisi |
 | 22 | Testing HP | Testing manual di HP adalah langkah akhir pengujian | Keputusan Rizky | Build hijau belum berarti selesai sebelum dicek di HP |
-| 23 | Migrasi Flutter | Aplikasi diganti total ke Flutter di repo yang sama (app-vulkara), tahap pertama dokumen dan plan, belum migrasi kode | Perintah Rizky 16 Des 2026 19:40 WIB | Desain dan logika Kotlin sekarang menjadi acuan paritas. Branch `flutter` dibuat dari master sesudah branch `kotlin` aman |
+| 23 | Migrasi Flutter | Aplikasi diganti total ke Flutter di repo yang sama (app-vulkara), dikerjakan di branch `flutter` lalu di-merge ke master atas perintah Rizky 16 Des 2026 | Perintah Rizky 16 Des 2026 19:40 WIB | Master berisi Flutter dengan desain dan logika sama persis versi Kotlin/HTML. Akhiran debug `.flutter` dilepas; applicationId `com.rintan.vulkara` |
 | 24 | State management | Riverpod | Keputusan Rizky, sama dengan Juragan Kos | Struktur folder dan provider mengikuti pola Riverpod |
 | 25 | Level simulasi | Pilihan Level I, II, III berfungsi sebagai titik mulai bab sesuai level | Keputusan Rizky | Alur tidak lagi linear murni dari Normal; bab sebelum titik mulai dilewati, sisanya sama persis |
-| 26 | Target dan preview | Android sebagai target utama, plus preview web online di `vulkara.6666.web.id` untuk melihat tampilan dan testing tanpa install HP atau lokal | Keputusan Rizky | Build web Flutter dionlinekan sesudah domain `6666.web.id` selesai masuk Cloudflare dan nameserver berubah. Itu prasyarat dari Rizky; nginx dan tunnel tidak disentuh sebelum nameserver aktif |
-| 27 | Migrasi data lama | Skor tertinggi dan video terunduh dari instalasi Kotlin lama dimigrasikan ke Flutter | Keputusan Rizky | Butuh applicationId dan signing yang sama agar data lama terbaca; debug akhiran `.flutter` hanya untuk masa paritas berdampingan, peralihan final melepas akhiran itu |
-| 28 | HTML5 ke Flutter | Simulasi dan kedua game diubah dari HTML5 menjadi Flutter native, bukan WebView: adegan digambar CustomPaint, gerakan animasi Flutter, logika persis HTML | Keputusan Rizky, menjawab pertanyaan bisa atau tidaknya dengan hasil bagus | Satu aplikasi Flutter saja; branch webview berhenti sebagai pembanding Kotlin |
+| 26 | Target dan preview | Android sebagai target utama, plus preview web online di `vulkara.6666.web.id` untuk melihat tampilan dan testing tanpa install HP atau lokal | Keputusan Rizky | Preview hidup berisi build web Flutter dari master. Unduhan video tidak tersedia di preview web; TTS mengikuti browser. Preview bukan pengganti testing HP |
+| 27 | Migrasi data lama | Skor tertinggi dan video terunduh dari instalasi Kotlin lama dimigrasikan ke Flutter | Keputusan Rizky | Terimplementasi: skor dibaca sekali dari DataStore lama, video lama berukuran persis dipakai di tempat. Syaratnya applicationId dan signing sama; akhiran debug `.flutter` sudah dilepas |
+| 28 | HTML5 ke Flutter | Simulasi dan kedua game diubah dari HTML5 menjadi Flutter native, bukan WebView: adegan digambar CustomPaint, gerakan animasi Flutter, logika persis HTML | Keputusan Rizky | Selesai: satu aplikasi Flutter di master; branch webview berhenti sebagai pembanding |
 | 29 | Owner repo workspace | Repo workspace pindah owner ke `rintanzlhn/workspace-vulkara`, tetap publik, Rizky tetap collaborator dengan akses push (terverifikasi API). Repo app-vulkara tetap milik `rzkyfhrzi21`, privat, Rizky admin | Rizky mengganti owner ke akun klien | URL video diganti ke `https://raw.githubusercontent.com/rintanzlhn/workspace-vulkara/master/video/fix%20<scene>.mp4`. URL lama masih membalas 200, aplikasi lama tetap bisa mengunduh |
-| 30 | Dokumen sesudah Flutter | Sesudah paritas Flutter terbukti dan master beralih, file MD yang mengandung Kotlin diperbarui menjadi Flutter lalu commit dan push ke repo workspace | Perintah Rizky 16 Des 2026 19:41 WIB | ARSITEKTUR, DAFTAR_HALAMAN, DATABASE, DECISIONS ditulis ulang ke keadaan Flutter; sejarah Kotlin cukup disebut sebagai branch `kotlin`. Langkah penutup wajib, bukan opsional |
+| 30 | Dokumen sesudah Flutter | Sesudah paritas Flutter terbukti dan master beralih, file MD yang mengandung Kotlin diperbarui menjadi Flutter lalu commit dan push ke repo workspace | Perintah Rizky 16 Des 2026 19:41 WIB | Selesai 16 Des 2026: ARSITEKTUR, DAFTAR_HALAMAN, DATABASE, DECISIONS, BLACK_BOX ditulis ke keadaan Flutter; sejarah Kotlin disebut sebagai branch `kotlin` |
 
 ## 2. Alternatif yang ditolak
 
@@ -62,7 +62,7 @@ Tiga hal di naskah skripsi tidak lagi cocok dengan aplikasi. Ini penyesuaian red
 
 | Bunyi Bab II | Keadaan aplikasi | Yang perlu disesuaikan |
 |---|---|---|
-| Android Canvas | Versi sekarang memang Canvas native. Setelah migrasi, adegan digambar CustomPainter Flutter | Bila Flutter jadi versi final, Bab II dan Bab IV menyebut Flutter dan CustomPainter, bukan Android Canvas |
+| Android Canvas | Versi final sekarang Flutter; adegan digambar CustomPainter Flutter (Canvas native hanya di branch `kotlin`) | Bab II dan Bab IV menyebut Flutter dan CustomPainter, bukan Android Canvas. Penyesuaian redaksi bersama klien, belum dikerjakan |
 | Offline penuh, semua video di dalam aplikasi | Metadata offline, MP4 diunduh sekali lalu tersimpan. Pemakaian pertama butuh internet | Redaksi offline diubah menjadi unduh-cache, atau video inti dibundel bila klien menghendaki |
 | Use case admin | Tidak ada admin di aplikasi | Use case admin dihapus atau diganti pengelolaan konten di luar aplikasi |
 
@@ -82,4 +82,8 @@ Pertanyaan terbuka sebelumnya sudah dijawab Rizky. Jawabannya masuk tabel keputu
 | 6 | HTML5 diubah ke Flutter? | Ya, Flutter native CustomPaint plus animasi Flutter, logika persis HTML, bukan WebView |
 | 7 | Owner repo workspace pindah ke rintanzlhn, aman? | Aman terverifikasi API: workspace-vulkara publik, Rizky collaborator dengan akses push; app-vulkara tetap milik rzkyfhrzi21 privat dengan Rizky admin. URL video diganti ke owner baru |
 
-Dua perbaikan kecil dari audit tetap masuk plan sebagai pekerjaan, bukan pertanyaan: progress bar Splash tampil sejak unduhan pertama, dan cek Splash memakai verifikasi ukuran persis. Penyesuaian redaksi Bab II tetap sesudah paritas terbukti, bersama Bab IV.
+Dua perbaikan kecil dari audit sudah masuk: progress bar Splash tampil sejak unduhan pertama, dan cek Splash memakai verifikasi ukuran persis. Penyesuaian redaksi Bab II dilakukan bersama klien, bersama Bab IV.
+
+## 5. Peralihan master 2026-12-16
+
+Audit paritas akhir terhadap DAFTAR_HALAMAN, DECISIONS, dan HTML: 10 layar, label, palet, logika, skor per level, TTS, unduhan, dan migrasi data sama; `flutter analyze` bersih, 75 unit/widget test lulus, build web hijau lokal. Branch `flutter` di-merge ke master atas penegasan Rizky, akhiran debug `.flutter` dilepas, branch `kotlin` dan `webview` tetap sebagai backup. Preview https://vulkara.6666.web.id dideploy ulang dari master final. Sisa menunggu Rizky: install dan testing APK di HP (langkah akhir), mengisi 4 secret keystore untuk APK release, dan penyesuaian redaksi Bab II bersama klien.

@@ -1,18 +1,18 @@
 # PENYIMPANAN DATA VULKARA
 
-Vulkara tidak punya database. Tidak ada SQLite, Room, MySQL, dan server. Aplikasi menyimpan tepat dua hal di perangkat: skor tertinggi dua game dan file video yang sudah diunduh. Dokumen ini mencatat bentuknya sekarang dan padanannya di Flutter, supaya tidak ada yang mengarang tabel saat migrasi.
+Vulkara tidak punya database. Tidak ada SQLite, Room, MySQL, dan server. Aplikasi menyimpan tepat dua hal di perangkat: skor tertinggi dua game dan file video yang sudah diunduh. Dokumen ini mencatat bentuknya di aplikasi Flutter yang berjalan sekarang (master, migrasi selesai 2026-12-16; versi Kotlin lama di branch `kotlin`), supaya tidak ada yang mengarang tabel.
 
 ---
 
 ## 1. Ringkasan penyimpanan
 
-| Data | Bentuk sekarang | Padanan Flutter |
-|---|---|---|
-| Skor tertinggi Tas Siaga dan Jalur Aman | Preferences DataStore `skor_vulkara`, 2 kunci Int | `shared_preferences`, 2 kunci int dengan nama sama |
-| File video terunduh | `filesDir/video/scene-<nn>.mp4` | folder dokumen aplikasi dari `path_provider`, subfolder `video/`, nama file sama |
-| File unduhan belum selesai | `scene-<nn>.mp4.part` di folder sama | sama persis |
-| Katalog 17 video | terbundel di kode `VideoData.kt` plus thumbnail di drawable | terbundel di kode Dart plus thumbnail di assets |
-| Teks simulasi dan game | terbundel di kode | terbundel di kode Dart |
+| Data | Bentuk sekarang (Flutter) |
+|---|---|
+| Skor tertinggi Tas Siaga dan Jalur Aman | `shared_preferences`, 2 kunci int |
+| File video terunduh | folder dokumen aplikasi dari `path_provider` (`filesDir/app_flutter`), subfolder `video/`, nama `scene-<nn>.mp4` |
+| File unduhan belum selesai | `scene-<nn>.mp4.part` di folder sama |
+| Katalog 17 video | terbundel di kode Dart (`lib/data/katalog_video.dart`) plus thumbnail di `assets/thumbnail/` |
+| Teks simulasi dan game | terbundel di kode Dart (`lib/domain/`) |
 
 ## 2. Skor tertinggi
 
@@ -25,19 +25,19 @@ Dua kunci, keduanya Int, nilai awal 0:
 
 Aturan timpa sama untuk keduanya: hanya ditulis bila nilai baru lebih besar dari rekor lama. Rekor tidak pernah turun. Selesai level 1 lalu keluar tetap tercatat, tidak harus tamat semua level. Menu Game membaca keduanya. Nilai 0 ditampilkan sebagai belum ada skor.
 
-Di Flutter aturan ini tidak berubah. Nama kunci dipertahankan sama agar dokumen dan kode lama tetap bisa dicocokkan. Skor dari instalasi Kotlin lama tidak terbaca otomatis oleh `shared_preferences` karena tempat simpanannya beda. Apakah skor lama perlu dimigrasikan lewat platform channel yang membaca DataStore lama adalah pertanyaan terbuka di `DECISIONS.md`.
+Nama kunci sama persis dengan versi Kotlin agar dokumen dan kode lama tetap bisa dicocokkan. Skor instalasi Kotlin lama dimigrasikan sekali pada pembacaan pertama: file DataStore lama (`filesDir/datastore/skor_vulkara.preferences_pb`) diurai dan rekor yang lebih tinggi dibawa masuk, ditandai kunci internal `migrasi_skor_kotlin_selesai` supaya tidak diulang. Ini hanya bekerja bila aplikasi Flutter dipasang menimpa instalasi lama dengan applicationId dan tanda tangan yang sama.
 
 ## 3. File video dan unduhan
 
 Sumber unduhan adalah file MP4 di repo workspace publik, tanpa token:
 
 ```text
-https://raw.githubusercontent.com/rzkyfhrzi21/workspace-vulkara/master/video/fix%20<scene>.mp4
+https://raw.githubusercontent.com/rintanzlhn/workspace-vulkara/master/video/fix%20<scene>.mp4
 ```
 
-Scene ditulis tanpa nol di depan pada URL, misalnya `fix%201.mp4` sampai `fix%2017.mp4`. Nama file di perangkat memakai dua digit: `scene-01.mp4` sampai `scene-17.mp4` di folder `video/` dalam penyimpanan internal privat aplikasi. Folder ini bukan cache sistem, jadi file tidak dibersihkan Android saat ruang menipis. Tidak ada tombol hapus unduhan di aplikasi.
+Scene ditulis tanpa nol di depan pada URL, misalnya `fix%201.mp4` sampai `fix%2017.mp4`. Nama file di perangkat memakai dua digit: `scene-01.mp4` sampai `scene-17.mp4` di subfolder `video/` folder dokumen aplikasi. Folder ini bukan cache sistem, jadi file tidak dibersihkan Android saat ruang menipis. Tidak ada tombol hapus unduhan di aplikasi. Video instalasi Kotlin lama di `filesDir/video/` yang ukurannya persis katalog dikenali dan dipakai di tempat tanpa diunduh ulang. Di preview web unduhan tidak tersedia (browser tidak punya folder file aplikasi); layar video menampilkan pesan jujur.
 
-Aturan unduhan yang wajib ditiru Flutter:
+Aturan unduhan yang berlaku:
 
 1. Unduhan ditulis ke file `.part` lebih dulu. Ukuran `.part` yang sudah ada menjadi titik lanjut lewat header `Range: bytes=<sudah>-`.
 2. Server membalas 206 berarti lanjutkan dari titik itu. Server membalas 200 berarti tulis ulang dari nol.
@@ -47,7 +47,7 @@ Aturan unduhan yang wajib ditiru Flutter:
 6. Koneksi putus di tengah jalan mempertahankan `.part`, jadi percobaan berikutnya melanjutkan, bukan mengulang.
 7. Tiga video pertama diunduh berurutan dari Splash saat pertama dibuka, dengan tombol Lewati dan Coba Unduh Lagi. Video lain diunduh saat pertama dibuka di pemutar, lalu diputar dari file lokal. Tidak ada streaming.
 
-Satu celah versi Kotlin perlu keputusan: Splash hanya mengecek file ada, bukan ukurannya persis. File rusak yang kebetulan ada dianggap siap di Splash, lalu pemutar yang mengunduh ulang karena ceknya ketat. Usulan Flutter memakai cek ukuran persis di Splash juga. Dicatat di `DECISIONS.md`.
+Cek kesiapan di Splash dan daftar video sama ketatnya dengan pemutar: file ada dan ukurannya persis katalog. Progress bar Splash tampil sejak unduhan pertama.
 
 ## 4. Katalog video terbundel
 
@@ -77,7 +77,7 @@ Total 340.412.655 byte, sekitar 340 MB bila semua terunduh. Tiga video pertama t
 
 ## 5. Yang tidak disimpan
 
-Daftar ini sama pentingnya, supaya migrasi tidak menambah penyimpanan yang tidak pernah diminta:
+Daftar ini sama pentingnya, supaya tidak ada penyimpanan yang tidak pernah diminta:
 
 - Tidak ada akun, login, admin, dan data pengguna.
 - Progres dan posisi tonton video tidak disimpan.
@@ -88,4 +88,4 @@ Daftar ini sama pentingnya, supaya migrasi tidak menambah penyimpanan yang tidak
 - Level, nyawa, total skor berjalan, susunan tas, dan rute game yang sedang dimainkan tidak disimpan. Proses aplikasi mati berarti mulai lagi dari Splash.
 - Tidak ada pengaturan pengguna apa pun.
 
-Izin Android yang dipakai hanya internet, status jaringan, dan getar. Di Flutter izin yang sama dinyatakan di manifest Android hasil generate.
+Izin Android yang dipakai hanya internet, status jaringan, dan getar, dinyatakan di `android/app/src/main/AndroidManifest.xml`.
