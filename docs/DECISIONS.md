@@ -87,3 +87,17 @@ Dua perbaikan kecil dari audit sudah masuk: progress bar Splash tampil sejak und
 ## 5. Peralihan master 2026-12-16
 
 Audit paritas akhir terhadap DAFTAR_HALAMAN, DECISIONS, dan HTML: 10 layar, label, palet, logika, skor per level, TTS, unduhan, dan migrasi data sama; `flutter analyze` bersih, 75 unit/widget test lulus, build web hijau lokal. Branch `flutter` di-merge ke master atas penegasan Rizky, akhiran debug `.flutter` dilepas, branch `kotlin` dan `webview` tetap sebagai backup. Preview https://vulkara.6666.web.id dideploy ulang dari master final. Sisa menunggu Rizky: install dan testing APK di HP (langkah akhir), mengisi 4 secret keystore untuk APK release, dan penyesuaian redaksi Bab II bersama klien.
+
+## 6. Redesign Royal Kidtopia 2026-12-16 22:12 WIB
+
+Keputusan Rizky sesudah melihat galeri desain di https://tes1.6666.web.id:
+
+| # | Hal | Keputusan |
+|---|---|---|
+| 1 | Layout | Berani diubah dari storyboard: navbar bawah pill biru royal mengambang (Beranda, Video, Simulasi, Game) |
+| 2 | Maskot | Kara si gunung kecil menjadi tokoh utama. Target pengguna masyarakat umum, SMP hanya pengujian, label ramah umum. Sementara dua jenis maskot: Kara plus Rintan/Rizal dari tangkapan frame video |
+| 3 | Palet | Konsep B Royal Kidtopia: biru royal `#1B4FD8`, tua `#123A9E`, cerah `#2B63E7`, latar `#EEF3FF`, oranye cerah `#F26722` dekoratif dengan teks gelap; tombol teks putih tetap lava gelap `#C2410C` agar kontras lulus |
+| 4 | Daftar video | Card geser horizontal tiga rail terpisah per fase (Sebelum 🌤️ biru, Saat 🌋 lava, Setelah 🌈 hijau), status unduhan terbaca di card. Rail dipilih atas tab kategori karena urutan belajar tetap terbaca |
+| 5 | Game dan simulasi | Tetap seperti sebelumnya (logika, opening, HUD, isi), fokus aplikasi adalah wadahnya |
+| 6 | Aset 3D | Maskot Kara dibuat Muse memakai AI (image generation), latar putih dipotong menjadi transparan. Sumber aset AI ini dicatat untuk keperluan skripsi; aset Rintan/Rizal adalah tangkapan frame thumbnail video klien |
+| 7 | Subdomain tes | `tes1.6666.web.id` khusus tes melihat desain sebelum memakai domain utama vulkara; galeri desain tetap di tes1. Subdomain tes2/tes3/tes4 disiapkan untuk tes project lain, tidak dipakai Vulkara |

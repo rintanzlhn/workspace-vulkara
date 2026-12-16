@@ -1,24 +1,22 @@
 # DAFTAR HALAMAN VULKARA
 
-Dokumen ini daftar induk semua layar Vulkara versi Flutter yang berjalan di master (migrasi selesai 2026-12-16; versi Kotlin lama tersimpan di branch `kotlin` commit `18bc966` sebagai sejarah). Urutan, elemen, label, dan desain sama persis dengan versi Kotlin dan HTML aslinya. Satuan ukuran adalah logical pixel Flutter. Font sans sistem, regular dan bold saja. Portrait terkunci, kecuali layar penuh pemutar video. Preview tampilan yang sama bisa dibuka di https://vulkara.6666.web.id (unduhan video tidak tersedia di preview web, hanya di aplikasi Android).
+Dokumen ini daftar induk semua layar Vulkara versi Flutter yang berjalan di master (migrasi selesai 2026-12-16; versi Kotlin lama tersimpan di branch `kotlin` commit `18bc966` sebagai sejarah). Redesign Royal Kidtopia diterapkan 2026-12-16 malam (keputusan Rizky): kerangka aplikasi berubah, isi game dan simulasi tetap sama persis HTML aslinya. Satuan ukuran adalah logical pixel Flutter. Font sans sistem, regular dan bold saja. Portrait terkunci, kecuali layar penuh pemutar video. Preview tampilan yang sama bisa dibuka di https://vulkara.6666.web.id (unduhan video tidak tersedia di preview web, hanya di aplikasi Android).
 
 ---
 
 ## 1. Aturan navigasi
 
-Tidak ada bottom navigation. Setiap layar turunan memakai header biru samudra `#0E4D92` dengan tombol `← Kembali` putih di kiri dan judul layar putih bold 18sp. Tombol Kembali sistem menutup layar teratas. Splash dan Beranda tidak memakai header.
-
-Urutan layar mengikuti storyboard Tabel 3.3:
+Navigasi utama adalah navbar bawah pill biru royal mengambang dengan empat tab: Beranda, Video, Simulasi, Game (layout storyboard lama berani diubah atas keputusan Rizky). Layar turunan (pemutar, simulasi, kedua game) memakai header gradasi biru royal dengan tombol `← Kembali` dan judul putih bold 18sp, menumpuk di atas kerangka sehingga navbar tertutup selama menonton/bermain.
 
 ```text
-Splash
-└── Beranda
-    ├── Kategori Video
-    │   └── Daftar Video
-    │       └── Pemutar Video
-    ├── Pilih Skenario
+Splash (maskot Kara)
+└── Kerangka navbar pill
+    ├── Beranda (kepala royal + Kara, kartu misi oranye, rail menu geser, kartu Rintan & Rizal)
+    ├── Video (tiga rail fase: Sebelum 🌤️ biru, Saat 🌋 lava, Setelah 🌈 hijau)
+    │   └── Pemutar Video
+    ├── Simulasi (Pilih Skenario)
     │   └── Simulasi Animasi
-    └── Menu Game Edukasi
+    └── Game (Menu Game Edukasi)
         ├── Game 1: Tas Siaga (opening, main, hasil)
         └── Game 2: Jalur Aman (opening, main, hasil, gagal)
 ```
@@ -27,14 +25,16 @@ Splash
 
 | Token | Hex | Pemakaian |
 |---|---|---|
-| Biru samudra | `#0E4D92` | header, status bar, tombol utama, panah kartu |
-| Biru tua | `#0A3566` | judul VULKARA, ujung gradien banner |
-| Biru muda | `#DCEEFF` | kotak ikon, lingkaran panah, chip simulasi |
+| Biru royal | `#1B4FD8` | header, navbar, tombol utama, panah kartu |
+| Biru cerah | `#2B63E7` | ujung terang gradien header/banner |
+| Oranye cerah | `#F26722` | kartu misi dan aksen dekoratif (teks gelap di atasnya) |
+| Biru tua | `#123A9E` | judul VULKARA, ujung gradien banner |
+| Biru muda | `#DCE8FF` | kotak ikon, lingkaran panah, chip simulasi |
 | Lava | `#C2410C` | tombol Mulai Simulasi dan Lanjut, progress unduhan |
-| Ivory | `#FAF7F2` | latar semua layar non-game |
-| Teks | `#1C2B3A` | teks utama |
-| Redup | `#5B6B7F` | subjudul dan penjelasan |
-| Garis kartu | `#E4E9EF` | garis tepi kartu menu |
+| Latar biru muda | `#EEF3FF` | latar semua layar non-game |
+| Teks | `#16233F` | teks utama |
+| Redup | `#4E5E7E` | subjudul dan penjelasan |
+| Garis kartu | `#D9E4FA` | garis tepi kartu menu |
 | Hijau status | `#15803D` | video sudah tersimpan |
 | Oranye HTML | `#E8590C` | tombol utama kedua game, aksen kartu tip, bintang |
 | Tema Tas Siaga | latar `#FFF7ED`, teks `#2B1A12`, redup `#7A5C4D`, garis `#F1D9C9` | seluruh fase Tas Siaga |
@@ -43,7 +43,7 @@ Splash
 
 Komponen bersama:
 
-- Kartu menu: putih, radius 20, garis 1dp, padding 16, kotak ikon 64x64 radius 18 berisi emoji 29sp, judul bold 19sp, subjudul 14sp redup, lingkaran panah 34x34 biru muda berisi `›`. Keadaan terpilih: garis biru 2dp dan lingkaran biru berisi `✓` putih.
+- Kartu menu: putih, radius 24, garis 1dp, padding 16, kotak ikon 64x64 radius 18 berisi emoji 29sp, judul bold 19sp, subjudul 14sp redup, lingkaran panah 34x34 biru muda berisi `›`. Keadaan terpilih: garis biru 2dp dan lingkaran biru berisi `✓` putih.
 - Tombol utama: lebar penuh, tinggi minimum 54, radius 16, teks putih bold 16sp, tidak huruf kapital semua.
 - Kartu HTML: putih radius 12, garis 1dp warna tema, padding 14/12. Varian aksen kiri memakai bilah oranye HTML 4dp di tepi kiri.
 - Pil HUD game: putih radius 20, garis warna tema, teks 14sp satu baris.
