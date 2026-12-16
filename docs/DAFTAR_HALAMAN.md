@@ -1,6 +1,6 @@
 # DAFTAR HALAMAN VULKARA
 
-Dokumen ini daftar induk semua layar Vulkara versi Flutter yang berjalan di master (migrasi selesai 2026-12-16; versi Kotlin lama tersimpan di branch `kotlin` commit `18bc966` sebagai sejarah). Redesign Konsep A Samudra diterapkan 2026-12-16 malam (keputusan Rizky), lalu diaudit dan disamakan persis dengan mockup Konsep A galeri tes1 pada 2026-12-16 22:51 WIB (master `039a36d`): kerangka aplikasi berubah, isi game dan simulasi tetap sama persis HTML aslinya. Satuan ukuran adalah logical pixel Flutter (mockup HP 300x610 diskalakan proporsional). Font Nunito 400/600/700/800/900 dibundel sebagai aset, persis mockup. Portrait terkunci, kecuali layar penuh pemutar video. Preview tampilan yang sama bisa dibuka di https://vulkara.6666.web.id (unduhan video tidak tersedia di preview web, hanya di aplikasi Android).
+Dokumen ini daftar induk semua layar Vulkara versi Flutter yang berjalan di master (migrasi selesai 2026-12-16; versi Kotlin lama tersimpan di branch `kotlin` commit `18bc966` sebagai sejarah). Redesign Konsep A Samudra diterapkan 2026-12-16 malam (keputusan Rizky), lalu diaudit dan disamakan persis dengan mockup Konsep A galeri tes1 pada 2026-12-16 22:51 WIB (master `039a36d`): kerangka aplikasi berubah, isi game dan simulasi tetap sama persis HTML aslinya. Satuan ukuran adalah logical pixel Flutter (mockup HP 300x610 diskalakan proporsional). Font Fredoka 500/600/700 (judul/tombol/navbar) + Nunito (isi) dibundel sebagai aset OFL. Portrait terkunci, kecuali layar penuh pemutar video. Preview tampilan yang sama bisa dibuka di https://vulkara.6666.web.id.
 
 ---
 
@@ -12,7 +12,7 @@ Navigasi utama adalah navbar bawah pill biru samudra `#0E4D92` mengambang (kiri/
 Splash (maskot Kara besar tanpa kartu, tombol bulat, dots, navbar tampil)
 └── Kerangka navbar pill
     ├── Beranda (kepala gradasi avatar+skor+H2, kartu misi putih overlap, rail menu 4 card, rail Sebelum Erupsi, kartu Rintan & Rizal)
-    ├── Video gaya Daftar (search + chips filter, rail per fase, rail Game Edukasi)
+    ├── Video gaya Daftar (search + chips filter, rail per fase)
     │   └── Pemutar Video
     ├── Simulasi (Pilih Skenario)
     │   └── Simulasi Animasi
@@ -55,14 +55,14 @@ Komponen bersama:
 
 | No | Halaman | Elemen dan label persis | Keadaan |
 |---|---|---|---|
-| 1 | Splash | Gradasi hero 160°, padding samping 22 bawah 96. Maskot Kara lebar 212 langsung di latar tanpa kartu putih (koreksi Rizky). Judul `Siap menghadapi erupsi, bareng Kara!` 27/900 tengah, teks 14 opacity .88. Progress unduhan, status, tombol bulat putih 56 berisi `›`, dots 7px (aktif pill 20), navbar pill tampil. Fungsi unduh 3 video pertama, Lewati, Coba Unduh Lagi, dan label preview web dipertahankan. | Sama seperti sebelumnya: cek ukuran persis, unduh berurutan, gagal tetap bisa masuk. |
+| 1 | Splash | Gradasi hero 160°, padding samping 22 bawah 96. Maskot Kara lebar 212 langsung di latar tanpa kartu putih (koreksi Rizky). Judul `Siap menghadapi erupsi, bareng Kara!` 27/900 tengah, teks 14 opacity .88. Progress unduhan, status, tombol bulat putih 56 berisi `›`, dots 7px (aktif pill 20), navbar pill tampil. Fungsi unduh 3 video awal (1 Sebelum, 1 Saat, 1 Setelah), Lewati, dan Coba Unduh Lagi dipertahankan. | Sama seperti sebelumnya: cek ukuran persis, unduh berurutan, gagal tetap bisa masuk. |
 | 2 | Beranda | Kepala gradasi radius bawah 34 padding 8/18/44: avatar Kara lingkaran 38 border putih 70%, `Halo, Sobat Siaga!` 12/700, `Belajar bareng Kara` 16/900, pill skor tertinggi nyata gabungan dua game (`★ 0` bila belum ada), H2 23/900 `Mau belajar apa hari ini?`. Kartu misi putih overlap -30 (gambar Kara 74x92 radius 16, `Misi Kara hari ini`, CTA `Ayo mulai`). Rail menu 4 card putih (Video Materi, Simulasi Animasi, Tas Siaga, Jalur Aman), rail `Sebelum Erupsi` card video katalog nyata pill/CTA status unduhan sungguhan, kartu Rintan & Rizal, catatan PVMBG + versi. Card rail: lebar 196 diskalakan proporsional, radius 24, padding 14, thumb pastel 104 radius 17 emoji 44 + badge `▶ 0:15`, judul 15,5/900, deskripsi 12,5, pill pastel + CTA lava pill. | Skor dan status unduhan data nyata, bukan angka contoh mockup. |
 
 ### B. Video Materi
 
 | No | Halaman | Elemen dan label persis | Keadaan |
 |---|---|---|---|
-| 3 | Video Materi (Daftar) | Judul 23/900, search pill putih `Cari video…` + lingkaran biru samudra yang sungguhan memfilter card, chips Semua/Sebelum/Saat/Setelah yang sungguhan memfilter rail. Rail video per fase card sama seperti Beranda, lalu seksi `Game Edukasi` (Tas Siaga, Jalur Aman pill skor nyata, Simulasi Animasi). Kategori dan daftar digabung mengikuti mockup Daftar. | Filter/search menyembunyikan rail kosong dan rail game; status unduhan nyata, preview web streaming jujur. |
+| 3 | Video Materi (Daftar) | Judul 23/900, search pill putih `Cari video…` + lingkaran biru samudra yang sungguhan memfilter card, chips Semua/Sebelum/Saat/Setelah yang sungguhan memfilter rail. Rail video per fase card bergambar sama seperti Beranda; section Game Edukasi dihapus (2026-12-16 23:49 WIB). Kategori dan daftar digabung mengikuti mockup Daftar. | Filter/search menyembunyikan rail kosong; tombol Unduh pada card mengunduh video itu dengan persen di pill. |
 | 4 | Daftar Video | Header nama kategori. Pembuka: `Tonton berurutan ya, mulai dari video pertama. Ketuk satu video untuk menontonnya. Yang sudah tersimpan di HP-mu bisa ditonton tanpa internet.` Baris gaya YouTube tanpa kartu: thumbnail 16:9 radius 12 di kiri sekitar separuh lebar, lencana nomor scene biru di kiri atas thumbnail, badge durasi hitam `0:15` di kanan bawah thumbnail, judul bold 16sp maks 2 baris di kanan, status 13,5sp di bawah judul. | Terunduh: `✓ Sudah tersimpan di HP-mu, bisa ditonton tanpa internet` hijau. Belum: `⬇ Ketuk untuk mengunduh • <ukuran>` redup. Status disegarkan saat kembali dari pemutar. |
 | 5 | Pemutar Video | Header judul video. Pemutar hitam rasio 16:9 mengikuti lebar layar, kontrol putar, jeda, dan bilah durasi. Status 15sp redup. Label `Tentang video ini` bold 14sp biru, judul bold 20sp, deskripsi scene 16sp. Tombol `Tonton Layar Penuh` biru di bawah. | Sudah terunduh: `Video ini sudah tersimpan di HP-mu, jadi bisa ditonton tanpa internet.` dan langsung berputar. Belum: `Mengunduh video ini dulu ya (<ukuran>), sebentar saja…` lalu `Sedang mengunduh… <persen>% (<terunduh> dari <ukuran>)`. Sukses: `Berhasil tersimpan di HP-mu! Selamat menonton.` Gagal: pesan cek internet plus tombol `Coba Unduh Lagi`, unduhan dilanjutkan bukan dari awal. Layar penuh memaksa landscape dan menyembunyikan bilah sistem, tombol Kembali keluar dari layar penuh dulu. Tidak ada tombol hapus unduhan. |
 

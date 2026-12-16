@@ -17,7 +17,7 @@ Catatan keputusan yang sudah diambil Rizky untuk Vulkara. Migrasi ke Flutter sel
 | 5 | Ikon | Logo versi background putih, diskala masuk zona aman ikon adaptif | Ikon lama logo putih di atas biru dan teks terpotong | Gunung dan teks VULKARA utuh di masker lingkaran dan squircle |
 | 6 | Video | 17 video, kategori Sebelum scene 1-6, Saat 7-11, Setelah 12-17, Rangkuman dan Penutup di akhir Setelah | Materi deskripsi scene klien | Metadata dan thumbnail terbundel, daftar tampil offline |
 | 7 | Hosting video | File MP4 di repo workspace publik, diunduh aplikasi sendiri dari URL raw GitHub | Perintah Rizky, video sebagai link yang dipanggil aplikasi | Repo workspace harus publik, docs ikut terlihat publik |
-| 8 | Unduhan | 3 video pertama saat pertama dibuka dengan Lewati dan Coba Lagi, sisanya unduh-cache saat dibuka, resumable, verifikasi ukuran | Total video sekitar 340 MB, terlalu besar dibundel semua | Pemakaian pertama butuh internet, sesudah itu video lokal |
+| 8 | Unduhan | 3 video awal (1 Sebelum, 1 Saat, 1 Setelah) saat pertama dibuka dengan Lewati dan Coba Lagi, sisanya tombol Unduh pada card, resumable, verifikasi ukuran | Total video sekitar 340 MB, terlalu besar dibundel semua | Pemakaian pertama butuh internet, sesudah itu video lokal |
 | 9 | Pemutar | Putar dari file lokal, layar penuh memaksa landscape tanpa rotate manual, tanpa tombol hapus unduhan | Revisi testing HP Rizky | Posisi putar tidak reset saat rotasi |
 | 10 | List video | Layout mirip YouTube: thumbnail 16:9 kiri, judul dan status teks kecil kanan, badge durasi di thumbnail | Revisi Rizky, kartu lama dinilai jelek | Tanpa kartu putih besar dan pil status |
 | 11 | Simulasi | Alur linear 11 bab Normal, Waspada, Siaga, erupsi, ketuk pilihan, animasi akibat, radius 2 km dan 5 km, titik kumpul, tanpa skor | HTML simulasi asli | Teks bab disalin persis, tidak diringkas |
@@ -35,7 +35,7 @@ Catatan keputusan yang sudah diambil Rizky untuk Vulkara. Migrasi ke Flutter sel
 | 23 | Migrasi Flutter | Aplikasi diganti total ke Flutter di repo yang sama (app-vulkara), dikerjakan di branch `flutter` lalu di-merge ke master atas perintah Rizky 16 Des 2026 | Perintah Rizky 16 Des 2026 19:40 WIB | Master berisi Flutter dengan desain dan logika sama persis versi Kotlin/HTML. Akhiran debug `.flutter` dilepas; applicationId `com.rintan.vulkara` |
 | 24 | State management | Riverpod | Keputusan Rizky, sama dengan Juragan Kos | Struktur folder dan provider mengikuti pola Riverpod |
 | 25 | Level simulasi | Pilihan Level I, II, III berfungsi sebagai titik mulai bab sesuai level | Keputusan Rizky | Alur tidak lagi linear murni dari Normal; bab sebelum titik mulai dilewati, sisanya sama persis |
-| 26 | Target dan preview | Android sebagai target utama, plus preview web online di `vulkara.6666.web.id` untuk melihat tampilan dan testing tanpa install HP atau lokal | Keputusan Rizky | Preview hidup berisi build web Flutter dari master. Unduhan video tidak tersedia di preview web; TTS mengikuti browser. Preview bukan pengganti testing HP |
+| 26 | Target dan preview | Android sebagai target utama, plus preview web online di `vulkara.6666.web.id` untuk melihat tampilan dan testing tanpa install HP atau lokal | Keputusan Rizky | Preview hidup berisi build web Flutter dari master, tampilan sama persis aplikasi. Preview bukan pengganti testing HP |
 | 27 | Migrasi data lama | Skor tertinggi dan video terunduh dari instalasi Kotlin lama dimigrasikan ke Flutter | Keputusan Rizky | Terimplementasi: skor dibaca sekali dari DataStore lama, video lama berukuran persis dipakai di tempat. Syaratnya applicationId dan signing sama; akhiran debug `.flutter` sudah dilepas |
 | 28 | HTML5 ke Flutter | Simulasi dan kedua game diubah dari HTML5 menjadi Flutter native, bukan WebView: adegan digambar CustomPaint, gerakan animasi Flutter, logika persis HTML | Keputusan Rizky | Selesai: satu aplikasi Flutter di master; branch webview berhenti sebagai pembanding |
 | 29 | Owner repo workspace | Repo workspace pindah owner ke `rintanzlhn/workspace-vulkara`, tetap publik, Rizky tetap collaborator dengan akses push (terverifikasi API). Repo app-vulkara tetap milik `rzkyfhrzi21`, privat, Rizky admin | Rizky mengganti owner ke akun klien | URL video diganti ke `https://raw.githubusercontent.com/rintanzlhn/workspace-vulkara/master/video/fix%20<scene>.mp4`. URL lama masih membalas 200, aplikasi lama tetap bisa mengunduh |
@@ -119,3 +119,22 @@ bukan angka contoh; search dan chips Daftar berfungsi memfilter;
 rail Sebelum Erupsi menampilkan keenam video kategorinya; variasi
 komposisi card hanya di luar rail mockup (kartu Rintan & Rizal);
 isi game/simulasi tidak diubah; galeri tes1 tidak diubah.
+
+
+## 8. Revisi rail simulasi + font hidup 2026-12-16 23:49 WIB
+
+Perintah Rizky, dikerjakan dengan Superpowers + Antislop +
+UI/UX Pro Max + design frame verification (referensi Kidtopia,
+mockup Konsep A tes1; galeri tes1 tidak diubah). Master
+app-vulkara `711270f`, preview vulkara.6666.web.id penanda
+`?v=711270f`.
+
+| # | Hal | Keputusan |
+|---|---|---|
+| 1 | Simulasi | Halaman Pilih Skenario jadi rail card level geser kiri-kanan, kepala gradasi + Kara mengintip, card terpilih terangkat + centang. Isi simulasi tetap |
+| 2 | Unduh awal | Berubah: 1 video Sebelum (scene 1), 1 Saat (7), 1 Setelah (12) disiapkan sejak aplikasi dibuka; sisanya tombol Unduh pada card Beranda/Video dengan persen di pill |
+| 3 | Halaman Video | Section Game Edukasi dihapus; halaman khusus video |
+| 4 | Penanda geser | Validasi: card 2 atau kurang tanpa tombol Geser/Lihat selengkapnya; Menu Game (2 card) bersih, Simulasi (3 card) tetap ada |
+| 5 | Label | Seragam, tidak membedakan tampilan antar perangkat |
+| 6 | Font | Fredoka 500/600/700 judul/tombol/navbar + Nunito isi, keduanya OFL dibundel. Fredoka display rounded khas edukasi; Nunito humanis untuk teks panjang |
+| 7 | Anti-kaku | Penyebab: satu font, thumb emoji pastel datar, bayangan abu tipis, grid sejajar, tanpa gerak. Perbaikan: card bergambar thumbnail asli, gelembung emoji menumpuk, bayangan berwarna, radius 28, animasi masuk berurutan, tekan card mengecil, navbar gradasi + indikator animasi, Kara mengintip, gelembung latar hero |
