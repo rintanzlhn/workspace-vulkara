@@ -4,7 +4,7 @@
 
 **Goal:** Mengganti total aplikasi Vulkara Kotlin menjadi Flutter dengan desain, label, dan logika yang sama persis dengan master Kotlin `18bc966`.
 
-**Architecture:** Satu basis kode Flutter Android, struktur feature-first. Logika game dan data simulasi murni Dart di `lib/domain/`, penyimpanan dan unduhan di `lib/data/`, layar di `lib/features/`, tema dan komponen bersama di `lib/core/`. Tiga adegan Canvas Kotlin menjadi CustomPainter. Acuan paritas adalah `docs/ARSITEKTUR.md`, `docs/DAFTAR_HALAMAN.md`, `docs/DATABASE.md`, dan `docs/DECISIONS.md` di repo workspace.
+**Architecture:** Satu basis kode Flutter, target utama Android plus build web untuk preview online di `vulkara.6666.web.id`, struktur feature-first. Logika game dan data simulasi murni Dart di `lib/domain/`, penyimpanan dan unduhan di `lib/data/`, layar di `lib/features/`, tema dan komponen bersama di `lib/core/`. Tiga adegan Canvas Kotlin menjadi CustomPainter. Acuan paritas adalah `docs/ARSITEKTUR.md`, `docs/DAFTAR_HALAMAN.md`, `docs/DATABASE.md`, dan `docs/DECISIONS.md` di repo workspace.
 
 **Tech Stack:** Flutter, Dart, flutter_riverpod, video_player, dio, flutter_tts, shared_preferences, path_provider.
 
@@ -14,12 +14,17 @@
 - Palet: biru samudra `#0E4D92`, biru tua `#0A3566`, biru muda `#DCEEFF`, ivory `#FAF7F2`, lava `#C2410C`, teks `#1C2B3A`, redup `#5B6B7F`, oranye HTML game `#E8590C`.
 - 10 layar storyboard, tanpa bottom navigation, tanpa akun, admin, dan kuis.
 - Label UI ramah SMP disalin persis dari versi Kotlin, termasuk status unduhan dan skor.
-- URL video: `https://raw.githubusercontent.com/rzkyfhrzi21/workspace-vulkara/master/video/fix%20<scene>.mp4`.
+- URL video: `https://raw.githubusercontent.com/rintanzlhn/workspace-vulkara/master/video/fix%20<scene>.mp4` (owner repo workspace pindah ke akun klien rintanzlhn, tetap publik, Rizky collaborator dengan akses push terverifikasi API; URL lama rzkyfhrzi21 masih membalas 200).
 - Skor tertinggi dicatat setiap level selesai, hanya naik, kunci `skor_tertinggi_tas_siaga` dan `skor_tertinggi_jalur_aman`.
 - Setiap revisi memakai skill Antislop dan Superpowers.
 - Keystore dan 4 secret GitHub diisi Rizky sendiri. Jangan pernah meminta file atau password keystore.
 - Testing manual di HP adalah langkah akhir. Build hijau belum berarti selesai.
-- Pertanyaan terbuka di `docs/DECISIONS.md` bagian 4 dijawab Rizky sebelum Task 1 dimulai. Usulan sementaranya: branch `flutter` di repo app-vulkara, Riverpod, Android saja, satu aplikasi.
+- Keputusan Rizky 2026-12-16 19:40 WIB (`docs/DECISIONS.md` bagian 4): repo sama app-vulkara, branch `kotlin` dari master `18bc966` menyimpan versi Kotlin Canvas (sudah dibuat dan ter-push), branch `webview` tetap, Flutter dikerjakan di branch `flutter` dari master sesudah branch `kotlin` aman.
+- State management Riverpod. Level I, II, III berfungsi sebagai titik mulai simulasi.
+- Preview web online di `vulkara.6666.web.id` untuk melihat tampilan dan testing tanpa install HP atau lokal. Prasyarat: domain `6666.web.id` selesai masuk Cloudflare dan nameserver berubah (sedang dikerjakan Rizky). Jangan sentuh nginx atau tunnel sebelum nameserver aktif.
+- Skor tertinggi dan video terunduh instalasi Kotlin lama dimigrasikan, bukan mulai bersih.
+- Simulasi dan kedua game dari HTML5 menjadi Flutter native: CustomPaint plus animasi Flutter, logika persis HTML, bukan WebView.
+- Langkah penutup wajib: sesudah paritas Flutter terbukti dan master beralih, file MD yang mengandung Kotlin (ARSITEKTUR, DAFTAR_HALAMAN, DATABASE, DECISIONS) diperbarui menjadi Flutter, sejarah Kotlin cukup disebut sebagai branch `kotlin`, lalu commit dan push ke repo workspace.
 
 ---
 
@@ -74,13 +79,13 @@ Aset yang disalin dari repo Kotlin dan workspace: thumbnail 17 scene, logo putih
 - Consumes: jawaban Rizky atas pertanyaan terbuka `DECISIONS.md` bagian 4.
 - Produces: proyek Flutter yang ter-build debug, applicationId debug berakhiran `.flutter` agar bisa dipasang berdampingan dengan versi Kotlin, nama aplikasi Vulkara, portrait terkunci, izin internet dan getar.
 
-- [ ] **Step 1: Minta jawaban pertanyaan terbuka**
+- [x] **Step 1: Keputusan Rizky tercatat**
 
-Sampaikan 9 pertanyaan `DECISIONS.md` bagian 4 ke Rizky satu per satu, catat jawabannya di file itu, ubah labelnya menjadi keputusan beku.
+Sudah dijawab Rizky 2026-12-16 19:40 WIB dan dicatat di `DECISIONS.md` nomor 19, 23-30. Branch `kotlin` sudah dibuat dari master `18bc966` dan ter-push sebagai penyimpan Kotlin; branch `webview` tetap di `b430681`.
 
 - [ ] **Step 2: Buat branch dan scaffold**
 
-Run: `git checkout -b flutter` lalu `flutter create --org com.rintan --project-name vulkara .` di folder repo terpisah, salin hasilnya ke branch tanpa menimpa folder `.github` lama sebelum Task 8.
+Run: dari master (sesudah branch `kotlin` aman ter-push) `git checkout -b flutter` lalu `flutter create --org com.rintan --project-name vulkara .` di folder repo terpisah, salin hasilnya ke branch tanpa menimpa folder `.github` lama sebelum Task 8.
 Expected: `flutter analyze` bersih pada proyek bawaan.
 
 - [ ] **Step 3: Pasang dependensi yang disetujui**
@@ -142,7 +147,7 @@ Expected: FAIL karena kelas belum ada.
 
 - [ ] **Step 2: Implementasi katalog, pengunduh, dan skor**
 
-Katalog disalin dari `VideoData.kt` termasuk deskripsi panjang dan ukuran byte persis. Pengunduh menulis `.part`, header Range dari ukuran `.part`, lanjut hanya pada balasan 206, verifikasi ukuran persis, gagal ukuran menghapus `.part`, putus koneksi mempertahankan `.part`. Skor memakai shared_preferences dengan kunci yang sama dan aturan hanya naik.
+Katalog disalin dari `VideoData.kt` termasuk deskripsi panjang dan ukuran byte persis. Pengunduh menulis `.part`, header Range dari ukuran `.part`, lanjut hanya pada balasan 206, verifikasi ukuran persis, gagal ukuran menghapus `.part`, putus koneksi mempertahankan `.part`. Skor memakai shared_preferences dengan kunci yang sama dan aturan hanya naik. Migrasi data lama: baca skor DataStore instalasi Kotlin dan kenali file video cache lama di folder aplikasi yang sama (applicationId dan signing sama pada peralihan final), salin atau pakai di tempat tanpa unduh ulang; video yang ukurannya persis katalog dianggap sudah terunduh.
 Run: `flutter test test/katalog_video_test.dart test/skor_store_test.dart`
 Expected: PASS.
 
@@ -225,7 +230,7 @@ Expected: PASS.
 
 - [ ] **Step 3: Implementasi alur bab dan TTS**
 
-Pilih Skenario tiga kartu Level I, II, III sesuai keputusan Task 0. Panel titik kemajuan, avatar pembicara, narasi, misi, chip pilihan. TTS bahasa Indonesia rate dan pitch per pembicara sama dengan Kotlin, autoplay pembuka tiap bab, chip terkunci selama bicara, tombol Suara aktif dan Ulangi suara berperilaku sama, tombol lanjut muncul setelah penutup selesai dibacakan.
+Pilih Skenario tiga kartu Level I, II, III berfungsi sebagai titik mulai: Level I mulai bab Normal, Level II mulai bab Waspada, Level III mulai bab Siaga; bab sebelum titik mulai dilewati, urutan dan teks bab sisanya sama persis. Panel titik kemajuan, avatar pembicara, narasi, misi, chip pilihan. TTS bahasa Indonesia rate dan pitch per pembicara sama dengan Kotlin, autoplay pembuka tiap bab, chip terkunci selama bicara, tombol Suara aktif dan Ulangi suara berperilaku sama, tombol lanjut muncul setelah penutup selesai dibacakan.
 Run: `flutter analyze && flutter build apk --debug`
 Expected: bersih dan APK jadi.
 
@@ -300,7 +305,12 @@ Trigger dan gerbang testing sama persis pola lama. Release memakai 4 secret keys
 Run: push branch flutter, pantau run lewat API Actions.
 Expected: testing dan build debug hijau, artifact debug tersedia.
 
-- [ ] **Step 2: Commit**
+- [ ] **Step 2: Preview web vulkara.6666.web.id**
+
+Build web Flutter (`flutter build web`) dionlinekan ke `vulkara.6666.web.id` untuk preview tampilan dan testing tanpa install HP. Gerbangnya prasyarat Rizky: domain `6666.web.id` selesai masuk Cloudflare dan nameserver berubah. Sebelum itu jangan sentuh nginx atau tunnel. Di web, unduhan video dan TTS mengikuti kemampuan browser; preview adalah alat cek tampilan, bukan pengganti testing HP akhir.
+Expected: sesudah nameserver aktif, `https://vulkara.6666.web.id` menampilkan Beranda Flutter.
+
+- [ ] **Step 3: Commit**
 
 Run: `git add .github/workflows && git commit -m "ci(flutter): testing, build debug, build release pola sama"`
 
@@ -324,12 +334,17 @@ Expected: tidak ada selisih yang belum diputuskan Rizky.
 Jalankan checklist `docs/BLACK_BOX_VULKARA.md` pada APK Flutter. Rizky testing manual di HP sebagai langkah akhir.
 Expected: semua butir lulus atau kegagalannya dicatat apa adanya.
 
-- [ ] **Step 3: Peralihan atas perintah Rizky**
+- [ ] **Step 3: Perbarui dokumen MD dari Kotlin ke Flutter (penutup wajib)**
+
+Sesudah paritas terbukti dan master beralih: ARSITEKTUR.md, DAFTAR_HALAMAN.md, DATABASE.md, DECISIONS.md di repo workspace diperbarui menjadi keadaan Flutter (arsitektur, halaman, penyimpanan, keputusan), sejarah Kotlin cukup disebut sebagai branch `kotlin`. Lalu commit dan push ke repo workspace `rintanzlhn/workspace-vulkara`.
+Expected: tidak ada lagi dokumen yang menggambarkan Kotlin sebagai versi berjalan.
+
+- [ ] **Step 4: Peralihan atas perintah Rizky**
 
 Merge branch flutter ke master hanya atas perintah eksplisit Rizky, applicationId debug akhiran dilepas, versi Kotlin dan webview berhenti dikembangkan. Redaksi Bab II disesuaikan bersama klien sesuai `DECISIONS.md` bagian 3.
 Run: `git checkout master && git merge flutter` setelah perintah Rizky.
 Expected: master berisi Flutter, Actions hijau, artifact release siap bila secret keystore terisi.
 
-## Pertanyaan terbuka
+## Gerbang berikutnya
 
-Sembilan pertanyaan di `docs/DECISIONS.md` bagian 4. Tiga terpenting sebelum Task 1: Flutter tinggal di branch atau repo baru, state management apa, dan pilihan Level I, II, III dibuat berfungsi atau tidak.
+Keputusan sudah lengkap (DECISIONS.md bagian 4) dan branch `kotlin` sudah aman ter-push. Gerbang berikutnya adalah perintah Rizky memulai Task 0 Step 2 (scaffold Flutter di branch `flutter`). Preview web menunggu nameserver `6666.web.id` aktif di Cloudflare, itu tidak menghalangi Task 0 sampai 7.
