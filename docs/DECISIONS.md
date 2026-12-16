@@ -101,3 +101,21 @@ Keputusan Rizky sesudah melihat galeri desain di https://tes1.6666.web.id:
 | 5 | Game dan simulasi | Tetap seperti sebelumnya (logika, opening, HUD, isi), fokus aplikasi adalah wadahnya |
 | 6 | Aset 3D | Maskot Kara dibuat Muse memakai AI (image generation), latar putih dipotong menjadi transparan. Sumber aset AI ini dicatat untuk keperluan skripsi; aset Rintan/Rizal adalah tangkapan frame thumbnail video klien |
 | 7 | Subdomain tes | `tes1.6666.web.id` khusus tes melihat desain sebelum memakai domain utama vulkara; galeri desain tetap di tes1. Subdomain tes2/tes3/tes4 disiapkan untuk tes project lain, tidak dipakai Vulkara |
+
+## 7. Audit kesamaan mockup Konsep A 2026-12-16 22:51 WIB
+
+Rizky memerintahkan audit + perbaikan agar aplikasi sama dengan
+mockup Konsep A galeri tes1 (Superpowers + Antislop ui/layoutmobile/
+pixel), hasil master app-vulkara `039a36d`, Actions Testing+Debug
+hijau, artifact `vulkara-debug-039a36d`, preview vulkara.6666.web.id
+dideploy ulang dengan cache-buster `?v=039a36d` dan isi tersaji
+terverifikasi (penanda versi, aset Kara, string UI baru).
+
+Keputusan yang dicatat: font Nunito 400/600/700/800/900 dibundel
+sebagai aset (OFL); thumb card video memakai emoji pastel persis
+mockup, thumbnail asli tetap di Pemutar; pill skor Beranda dan rail
+game memakai skor tertinggi nyata (`★ 0`/`Skor 0` bila belum ada),
+bukan angka contoh; search dan chips Daftar berfungsi memfilter;
+rail Sebelum Erupsi menampilkan keenam video kategorinya; variasi
+komposisi card hanya di luar rail mockup (kartu Rintan & Rizal);
+isi game/simulasi tidak diubah; galeri tes1 tidak diubah.
