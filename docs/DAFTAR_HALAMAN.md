@@ -1,6 +1,6 @@
 # DAFTAR HALAMAN VULKARA
 
-Dokumen ini daftar induk semua layar Vulkara versi Flutter yang berjalan di master (migrasi selesai 2026-12-16; versi Kotlin lama tersimpan di branch `kotlin` commit `18bc966` sebagai sejarah). Redesign Royal Kidtopia diterapkan 2026-12-16 malam (keputusan Rizky): kerangka aplikasi berubah, isi game dan simulasi tetap sama persis HTML aslinya. Satuan ukuran adalah logical pixel Flutter. Font sans sistem, regular dan bold saja. Portrait terkunci, kecuali layar penuh pemutar video. Preview tampilan yang sama bisa dibuka di https://vulkara.6666.web.id (unduhan video tidak tersedia di preview web, hanya di aplikasi Android).
+Dokumen ini daftar induk semua layar Vulkara versi Flutter yang berjalan di master (migrasi selesai 2026-12-16; versi Kotlin lama tersimpan di branch `kotlin` commit `18bc966` sebagai sejarah). Redesign Konsep A Samudra diterapkan 2026-12-16 malam (keputusan Rizky): kerangka aplikasi berubah, isi game dan simulasi tetap sama persis HTML aslinya. Satuan ukuran adalah logical pixel Flutter. Font sans sistem, regular dan bold saja. Portrait terkunci, kecuali layar penuh pemutar video. Preview tampilan yang sama bisa dibuka di https://vulkara.6666.web.id (unduhan video tidak tersedia di preview web, hanya di aplikasi Android).
 
 ---
 
@@ -25,16 +25,16 @@ Splash (maskot Kara)
 
 | Token | Hex | Pemakaian |
 |---|---|---|
-| Biru royal | `#1B4FD8` | header, navbar, tombol utama, panah kartu |
-| Biru cerah | `#2B63E7` | ujung terang gradien header/banner |
+| Biru samudra | `#0E4D92` | header, navbar, tombol utama, panah kartu |
+| Biru cerah | `#1463B8` | ujung terang gradien header/banner |
 | Oranye cerah | `#F26722` | kartu misi dan aksen dekoratif (teks gelap di atasnya) |
-| Biru tua | `#123A9E` | judul VULKARA, ujung gradien banner |
-| Biru muda | `#DCE8FF` | kotak ikon, lingkaran panah, chip simulasi |
+| Biru tua | `#0A3566` | judul VULKARA, ujung gradien banner |
+| Biru muda | `#DCEEFF` | kotak ikon, lingkaran panah, chip simulasi |
 | Lava | `#C2410C` | tombol Mulai Simulasi dan Lanjut, progress unduhan |
-| Latar biru muda | `#EEF3FF` | latar semua layar non-game |
-| Teks | `#16233F` | teks utama |
-| Redup | `#4E5E7E` | subjudul dan penjelasan |
-| Garis kartu | `#D9E4FA` | garis tepi kartu menu |
+| Ivory | `#FAF7F2` | latar semua layar non-game |
+| Teks | `#1C2B3A` | teks utama |
+| Redup | `#5B6B7F` | subjudul dan penjelasan |
+| Garis kartu | `#E4E9EF` | garis tepi kartu menu |
 | Hijau status | `#15803D` | video sudah tersimpan |
 | Oranye HTML | `#E8590C` | tombol utama kedua game, aksen kartu tip, bintang |
 | Tema Tas Siaga | latar `#FFF7ED`, teks `#2B1A12`, redup `#7A5C4D`, garis `#F1D9C9` | seluruh fase Tas Siaga |

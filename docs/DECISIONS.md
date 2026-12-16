@@ -88,7 +88,7 @@ Dua perbaikan kecil dari audit sudah masuk: progress bar Splash tampil sejak und
 
 Audit paritas akhir terhadap DAFTAR_HALAMAN, DECISIONS, dan HTML: 10 layar, label, palet, logika, skor per level, TTS, unduhan, dan migrasi data sama; `flutter analyze` bersih, 75 unit/widget test lulus, build web hijau lokal. Branch `flutter` di-merge ke master atas penegasan Rizky, akhiran debug `.flutter` dilepas, branch `kotlin` dan `webview` tetap sebagai backup. Preview https://vulkara.6666.web.id dideploy ulang dari master final. Sisa menunggu Rizky: install dan testing APK di HP (langkah akhir), mengisi 4 secret keystore untuk APK release, dan penyesuaian redaksi Bab II bersama klien.
 
-## 6. Redesign Royal Kidtopia 2026-12-16 22:12 WIB
+## 6. Redesign Royal Kidtopia 2026-12-16 22:12 WIB, dikoreksi Konsep A Samudra 22:29 WIB
 
 Keputusan Rizky sesudah melihat galeri desain di https://tes1.6666.web.id:
 
@@ -96,7 +96,7 @@ Keputusan Rizky sesudah melihat galeri desain di https://tes1.6666.web.id:
 |---|---|---|
 | 1 | Layout | Berani diubah dari storyboard: navbar bawah pill biru royal mengambang (Beranda, Video, Simulasi, Game) |
 | 2 | Maskot | Kara si gunung kecil menjadi tokoh utama. Target pengguna masyarakat umum, SMP hanya pengujian, label ramah umum. Sementara dua jenis maskot: Kara plus Rintan/Rizal dari tangkapan frame video |
-| 3 | Palet | Konsep B Royal Kidtopia: biru royal `#1B4FD8`, tua `#123A9E`, cerah `#2B63E7`, latar `#EEF3FF`, oranye cerah `#F26722` dekoratif dengan teks gelap; tombol teks putih tetap lava gelap `#C2410C` agar kontras lulus |
+| 3 | Palet | Koreksi Rizky 22:29 WIB menggantikan Royal Kidtopia: Konsep A Samudra, biru samudra `#0E4D92`, tua `#0A3566`, cerah `#1463B8`, latar ivory `#FAF7F2`, oranye cerah `#F26722` dekoratif dengan teks gelap; tombol teks putih tetap lava gelap `#C2410C` agar kontras lulus. Komposisi card seimbang: card utama bergambar+teks, pendamping visual saja atau teks singkat. Splash maskot Kara besar langsung di latar, tanpa kartu. Hasil redesign langsung dipasang ke aplikasi master dan preview vulkara.6666.web.id; galeri tes1 tetap tempat tes desain |
 | 4 | Daftar video | Card geser horizontal tiga rail terpisah per fase (Sebelum 🌤️ biru, Saat 🌋 lava, Setelah 🌈 hijau), status unduhan terbaca di card. Rail dipilih atas tab kategori karena urutan belajar tetap terbaca |
 | 5 | Game dan simulasi | Tetap seperti sebelumnya (logika, opening, HUD, isi), fokus aplikasi adalah wadahnya |
 | 6 | Aset 3D | Maskot Kara dibuat Muse memakai AI (image generation), latar putih dipotong menjadi transparan. Sumber aset AI ini dicatat untuk keperluan skripsi; aset Rintan/Rizal adalah tangkapan frame thumbnail video klien |
