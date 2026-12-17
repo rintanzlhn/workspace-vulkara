@@ -74,7 +74,7 @@ Migrasi mengganti teknologi, bukan produk:
 4. List video gaya YouTube, opening game persis HTML, HUD pil putih.
 5. Logika simulasi dan game persis HTML: data, urutan, skor, timer, nyawa, pengacakan, syarat menang dan kalah, umpan balik, teks.
 6. Video unduh-cache, 3 video pertama saat pertama dibuka, sisanya saat dibuka.
-7. Skor tertinggi dicatat setiap level selesai, tidak harus tamat, hanya naik.
+7. Skor tertinggi Tas Siaga dicatat saat misi v2 selesai; Jalur Aman setiap level selesai. Rekor hanya naik.
 8. Ikon launcher logo latar putih, tidak terpotong masker ikon.
 
 Dua perbaikan dari audit ikut masuk: progress bar Splash tampil sejak unduhan pertama, dan cek kesiapan Splash memakai verifikasi ukuran persis.

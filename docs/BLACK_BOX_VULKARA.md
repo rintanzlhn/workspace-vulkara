@@ -23,7 +23,7 @@ build hijau belum berarti selesai):
 - [ ] Mode offline: video terunduh tetap diputar, simulasi dan game jalan
 - [ ] Unduhan putus di tengah: buka lagi, unduhan melanjutkan (.part)
 - [ ] Simulasi: Level I/II/III mulai dari bab Normal/Waspada/Siaga, chip benar/salah, suara + ulangi suara, rangkuman, main lagi
-- [ ] Tas Siaga: 3 level, tas penuh bergetar, skor/bonus, hasil + tips, skor tertinggi tercatat tiap level selesai
+- [ ] Tas Siaga Bencana v2: 17 pilihan dikocok, 11 benar +10, salah membuka overlay silang + suara, modal menang, skor tertinggi tercatat saat misi selesai
 - [ ] Jalur Aman: 5 level, 3 nyawa, garis awan panas, jemput warga, skor tertinggi tercatat tiap menang level
 - [ ] Menu Game: skor tertinggi kedua game tampil benar sesudah keluar-masuk
 - [ ] Tombol kembali di semua layar, game berhenti saat aplikasi ke latar

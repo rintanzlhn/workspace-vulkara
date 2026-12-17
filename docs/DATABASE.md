@@ -20,10 +20,10 @@ Dua kunci, keduanya Int, nilai awal 0:
 
 | Kunci | Isi | Kapan ditulis |
 |---|---|---|
-| `skor_tertinggi_tas_siaga` | Skor akhir level Tas Siaga terbaik | Setiap level selesai dinilai, termasuk gagal target, tas kosong, dan selesai dini lewat tombol Lari Mengungsi. Yang dibandingkan skor level itu saja, tidak kumulatif antarlevel. |
+| `skor_tertinggi_tas_siaga` | Skor misi Tas Siaga Bencana v2 terbaik | Saat 11 barang benar terkumpul dan misi selesai. Kunci lama dipertahankan agar rekor versi sebelumnya tetap terbaca. |
 | `skor_tertinggi_jalur_aman` | Total skor kumulatif Jalur Aman terbaik | Setiap menang level, dari total kumulatif sampai level itu. |
 
-Aturan timpa sama untuk keduanya: hanya ditulis bila nilai baru lebih besar dari rekor lama. Rekor tidak pernah turun. Selesai level 1 lalu keluar tetap tercatat, tidak harus tamat semua level. Menu Game membaca keduanya. Nilai 0 ditampilkan sebagai belum ada skor.
+Aturan timpa sama untuk keduanya: hanya ditulis bila nilai baru lebih besar dari rekor lama. Rekor tidak pernah turun. Selesai satu level Jalur Aman lalu keluar tetap tercatat. Menu Game membaca keduanya. Nilai 0 ditampilkan sebagai belum ada skor.
 
 Nama kunci sama persis dengan versi Kotlin agar dokumen dan kode lama tetap bisa dicocokkan. Skor instalasi Kotlin lama dimigrasikan sekali pada pembacaan pertama: file DataStore lama (`filesDir/datastore/skor_vulkara.preferences_pb`) diurai dan rekor yang lebih tinggi dibawa masuk, ditandai kunci internal `migrasi_skor_kotlin_selesai` supaya tidak diulang. Ini hanya bekerja bila aplikasi Flutter dipasang menimpa instalasi lama dengan applicationId dan tanda tangan yang sama.
 

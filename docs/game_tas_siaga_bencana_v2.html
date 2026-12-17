@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#064b63">
+<title>Tas Siaga Bencana - Game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#064b63,#07878b);font-family:Arial,sans-serif;color:#fff}
+.app{max-width:520px;margin:auto;padding:15px;min-height:100vh}
+header{text-align:center;padding:10px 0 16px}.tag{font-size:11px;letter-spacing:2px;color:#a9eeee;font-weight:bold}
+h1{font-size:32px;line-height:1.05;color:#ffd84d;margin:8px 0;text-shadow:0 3px #95651b}
+header p{font-size:13px;color:#e0f7f5}
+.panel{background:#053e55b8;border:1px solid #ffffff35;border-radius:20px;padding:14px;margin-bottom:12px}
+.stats{display:flex;justify-content:space-between;font-size:13px;font-weight:bold;gap:8px}
+.progress{height:9px;background:#ffffff35;border-radius:20px;margin-top:12px;overflow:hidden}.fill{height:100%;width:0;background:#ffd84d;transition:width .25s}
+.goal{font-size:13px;line-height:1.45;margin:0 0 12px}.goal b{color:#ffdf55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.item{border:2px solid transparent;border-radius:15px;min-height:105px;background:#fff8e9;color:#15475a;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:bold;cursor:pointer;box-shadow:0 4px #002c3d66;touch-action:manipulation}
+.item .emoji{font-size:31px}.item .name{font-size:11px;text-align:center;line-height:1.2}
+.item:active{transform:scale(.96)}.item:disabled{opacity:.62;cursor:default;box-shadow:none}
+.item.correct{border-color:#22b879;background:#d9ffeb}
+.feedback{min-height:58px;margin-top:12px;padding:12px;border-radius:14px;background:#ffffff1b;font-size:13px;line-height:1.4;display:flex;align-items:center;gap:9px}
+.feedback.good{background:#075e49;border:1px solid #5ae0a9}.feedback.bad{background:#762634;border:1px solid #ff8994}
+.feedback .ico{font-size:24px}
+button.action{width:100%;border:0;border-radius:14px;background:#ffd84d;color:#4c3900;padding:13px;font-size:14px;font-weight:bold;margin-top:11px}
+#wrongFlash{position:fixed;inset:0;background:#5b0719ed;z-index:10;display:none;align-items:center;justify-content:center;padding:22px;text-align:center;animation:fade .12s}
+.cross{font-size:clamp(130px,40vw,210px);font-weight:1000;color:#fff;line-height:.85;text-shadow:0 8px #a40022;animation:pop .22s}
+.wrongTitle{font-size:26px;font-weight:900;margin:15px 0 8px;color:#fff}
+.wrongReason{font-size:15px;line-height:1.45;max-width:330px;margin:auto;color:#ffe3e7}
+.closeWrong{background:#fff;color:#8b1027;border:0;border-radius:14px;padding:13px 22px;font-weight:900;font-size:14px;margin-top:20px}
+@keyframes pop{0%{transform:scale(.3) rotate(-18deg)}75%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1)}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+#win{position:fixed;inset:0;background:#002c3deF;display:none;align-items:center;justify-content:center;padding:20px;z-index:8}
+.modal{max-width:380px;width:100%;background:#fff8e9;color:#15475a;border-radius:22px;padding:25px;text-align:center}.modal .trophy{font-size:60px}.modal h2{color:#087d70}.modal button{width:100%;border:0;background:#ffd84d;padding:13px;border-radius:13px;font-weight:bold;margin-top:12px}
+.small{text-align:center;font-size:10px;color:#c9eeec;margin:12px}
+@media(max-width:360px){.grid{gap:7px}.item{min-height:94px}.item .emoji{font-size:27px}.item .name{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="tag">GAME EDUKASI MITIGASI BENCANA</div><h1>TAS SIAGA<br>BENCANA</h1><p>Uji ketelitianmu! Pilih perlengkapan yang benar sebelum waktu darurat tiba.</p></header>
+<section class="panel">
+ <div class="stats"><span>🎯 MISI: SIAPKAN TAS</span><span>⭐ Skor: <b id="score">0</b></span></div>
+ <div class="progress"><div class="fill" id="progress"></div></div>
+ <div class="stats" style="margin-top:9px"><span>Barang benar: <b id="count">0</b>/11</span><span>Kesalahan: <b id="mistakes">0</b></span></div>
+</section>
+<section class="panel">
+ <p class="goal">🎒 <b>Tantangan:</b> Ketuk hanya barang yang dibutuhkan untuk tas siaga. Jawaban salah akan memunculkan tanda silang besar dan suara peringatan!</p>
+ <div class="grid" id="grid"></div>
+ <div class="feedback" id="feedback"><span class="ico">👆</span><span>Pilih barang yang kamu anggap penting untuk keadaan darurat.</span></div>
+ <button class="action" id="restart">↻ ULANGI PERMAINAN</button>
+</section>
+<p class="small">Game edukasi • Gunakan informasi resmi dari pihak berwenang saat terjadi bencana.</p>
+</div>
+<div id="wrongFlash" role="alert">
+ <div>
+  <div class="cross">✕</div>
+  <div class="wrongTitle">JAWABAN SALAH!</div>
+  <div class="wrongReason" id="wrongReason">Barang ini bukan kebutuhan utama tas siaga.</div>
+  <button class="closeWrong" id="closeWrong">MENGERTI, LANJUTKAN</button>
+ </div>
+</div>
+<div id="win"><div class="modal"><div class="trophy">🏆</div><h2>MISI BERHASIL!</h2><p id="winText"></p><button id="again">MAIN LAGI</button></div></div>
+<script>
+const correct=[
+['p3k','🧰','Kotak P3K','Kotak P3K berisi obat dan perlengkapan pertolongan pertama.'],
+['masker','😷','Masker','Masker membantu menyaring debu dan udara yang tercemar.'],
+['peluit','📣','Peluit','Peluit dapat digunakan untuk meminta pertolongan saat darurat.'],
+['uang','💵','Uang tunai','Uang tunai dapat membantu memenuhi kebutuhan darurat.'],
+['hp','📱','Handphone','Handphone berguna untuk menerima informasi dan menghubungi bantuan.'],
+['dokumen','🪪','Dokumen penting','Dokumen penting seperti kartu keluarga dan identitas perlu disimpan dengan aman.'],
+['makanan','🥫','Makanan tahan lama','Makanan tahan lama dapat menjadi persediaan setelah bencana.'],
+['air','💧','Air minum','Siapkan air minum untuk kebutuhan darurat, sebagai persediaan minimal tiga hari.'],
+['senter','🔦','Senter + baterai','Senter membantu penerangan. Jangan lupa baterai cadangan.'],
+['pakaian','👕','Pakaian','Pakaian bersih diperlukan sebagai pakaian ganti setelah bencana.'],
+['radio','📻','Radio portabel','Radio membantu memperoleh informasi setelah bencana.']
+].map(([id,e,n,w])=>({id,e,n,why:w,ok:true}));
+const wrong=[
+['boneka','🧸','Boneka besar','Boneka besar bukan perlengkapan utama untuk keselamatan saat bencana.'],
+['vas','🏺','Vas kaca','Vas kaca mudah pecah dan tidak membantu kebutuhan darurat.'],
+['konsol','🎮','Konsol game','Konsol game bukan kebutuhan utama untuk bertahan dalam keadaan darurat.'],
+['sepatu','👠','Sepatu pesta','Sepatu pesta tidak cocok untuk evakuasi. Pilih alas kaki yang aman dan nyaman.'],
+['speaker','🔊','Speaker besar','Speaker besar bukan perlengkapan utama tas siaga.'],
+['hiasan','🪴','Tanaman hias','Tanaman hias tidak membantu kebutuhan keselamatan saat darurat.']
+].map(([id,e,n,w])=>({id,e,n,why:w,ok:false}));
+let chosen=new Set(),score=0,mistakes=0,wrongLocked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function speak(text,rate=1){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='id-ID';u.rate=rate;speechSynthesis.speak(u)}}
+function beepWrong(){
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  const ctx=new C();const now=ctx.currentTime;
+  [0,1].forEach(i=>{let osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(i?190:330,now+i*.19);gain.gain.setValueAtTime(.0001,now+i*.19);gain.gain.exponentialRampToValueAtTime(.22,now+i*.19+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.19+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.19);osc.stop(now+i*.19+.2)});setTimeout(()=>ctx.close(),800);
+ }catch(e){}
+}
+function render(){
+ $('grid').innerHTML='';
+ shuffle([...correct,...wrong]).forEach(item=>{
+  const b=document.createElement('button');b.className='item';b.type='button';b.innerHTML=`<span class="emoji">${item.e}</span><span class="name">${item.n}</span>`;
+  b.addEventListener('click',()=>choose(item,b));$('grid').appendChild(b);
+ });
+ update();
+}
+function update(){
+ $('score').textContent=score;$('count').textContent=chosen.size;$('mistakes').textContent=mistakes;$('progress').style.width=(chosen.size/11*100)+'%';
+}
+function choose(item,b){
+ if(wrongLocked||chosen.has(item.id)||b.disabled)return;
+ if(item.ok){
+  chosen.add(item.id);b.disabled=true;b.classList.add('correct');score+=10;
+  $('feedback').className='feedback good';$('feedback').innerHTML=`<span class="ico">✅</span><span>BENAR! ${item.why}</span>`;
+  speak('Benar! '+item.why);update();
+  if(chosen.size===11)setTimeout(finish,500);
+ }else{
+  mistakes++;wrongLocked=true;b.disabled=true;
+  $('feedback').className='feedback bad';$('feedback').innerHTML=`<span class="ico">❌</span><span>Jawaban salah. ${item.why}</span>`;
+  $('wrongReason').textContent=item.why;
+  $('wrongFlash').style.display='flex';beepWrong();speak('Jawaban salah! '+item.why);
+  update();
+ }
+}
+function closeWrong(){
+ $('wrongFlash').style.display='none';wrongLocked=false;
+ // distractor is returned to the choices so the player can reconsider later
+ const wrongButtons=[...document.querySelectorAll('.item')];
+ const names=wrong.map(x=>x.n);
+ wrongButtons.forEach(b=>{if(names.includes(b.querySelector('.name').textContent))b.disabled=false;});
+ speak('Silakan pilih barang yang benar.');
+}
+function finish(){
+ $('winText').textContent=`Kamu berhasil memilih seluruh 11 perlengkapan tas siaga. Skor: ${score}. Kesalahan: ${mistakes}.`;
+ $('win').style.display='flex';speak('Selamat! Misi berhasil. Kamu sudah menyiapkan tas siaga bencana.');
+}
+function reset(){chosen.clear();score=0;mistakes=0;wrongLocked=false;$('wrongFlash').style.display='none';$('win').style.display='none';$('feedback').className='feedback';$('feedback').innerHTML='<span class="ico">👆</span><span>Pilih barang yang kamu anggap penting untuk keadaan darurat.</span>';render();}
+$('closeWrong').addEventListener('click',closeWrong);$('restart').addEventListener('click',reset);$('again').addEventListener('click',reset);
+render();
+</script>
+</body></html>
