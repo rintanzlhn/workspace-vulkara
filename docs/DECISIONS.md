@@ -153,3 +153,20 @@ preview vulkara.6666.web.id penanda `?v=968b68b`.
 | 4 | Isi pendek | Physics AlwaysScrollable, tarikan tetap bekerja; ambang 72px, momentum tanpa jari tidak memicu |
 | 5 | Bahasa | Audit Antislop copywriting+human 00:26 WIB: semua teks wadah bahasa sederhana masyarakat umum, pendek, satu gagasan per kalimat. Contoh: kalimat tiga video awal menjadi "Tiga video pertama sudah siap ditonton. Video lain, ketuk Unduh dulu. Sesudah itu bisa ditonton tanpa internet."; "✓ Tersimpan" menjadi "✓ Siap ditonton"; "Coba Unduh Lagi" menjadi "Coba Lagi"; "Lewati, masuk aplikasi" menjadi "Lewati saja"; catatan kaki simulasi dipersingkat. Isi game/simulasi/video paritas HTML tidak diubah maknanya |
 | 6 | Preview UI lama | Penyebab: service worker Flutter lama di browser menyajikan main.dart.js lama dari Cache Storage (index online-first sehingga server terbukti baru tetapi UI lama). Perbaikan permanen: build `--pwa-strategy=none` (tidak mendaftarkan SW baru, `_flutter.loader.load()` tanpa serviceWorkerSettings), script di index mencabut registrasi SW lama + menghapus Cache Storage lalu reload sekali (penanda sessionStorage, hanya bila ada yang dibersihkan), URL bootstrap dan main.dart.js diberi `?v=<commit>` |
+
+## 10. Release split-per-ABI bawaan 2026-12-17 10:47 WIB
+
+Keputusan Rizky: APK release bawaan dipecah per arsitektur
+(`flutter build apk --release --split-per-abi`), bukan satu APK
+universal. Terukur dari master `2860623`: debug universal 92,6 MB,
+release universal 55,0 MB, split arm64-v8a 20,8 MB / armeabi-v7a
+18,4 MB / x86_64 22,1 MB; penyumbang terbesar mesin Flutter tiga
+arsitektur, aset aplikasi hanya 2,2 MB.
+
+| # | Hal | Keputusan |
+|---|---|---|
+| 1 | Artifact | Satu artifact per ABI di halaman run Build APK Release: `vulkara-release-<commit>-arm64-v8a` (HP Android umum), `-armeabi-v7a` (HP lama 32-bit), `-x86_64` (emulator) |
+| 2 | versionCode | Dasar tetap nomor run; Flutter menambah kode ABI x 1000 per APK split, jadi antar-ABI tidak bentrok dan urutan antar-run tetap naik |
+| 3 | Gerbang | Tetap di belakang testing commit sama; versi otomatis (versionName memuat commit) tidak berubah |
+| 4 | Tanpa secret | Jalur peringatan tetap: workflow selesai hijau dengan peringatan, tanpa artifact, sampai 4 secret keystore diisi Rizky sendiri. Sesudah diisi, push master berikutnya (atau run manual) menghasilkan tiga artifact split di atas |
+| 5 | Debug | APK debug tetap universal untuk uji satu file semua HP |
