@@ -24,7 +24,7 @@ build hijau belum berarti selesai):
 - [ ] Unduhan putus di tengah: buka lagi, unduhan melanjutkan (.part)
 - [ ] Simulasi: Level I/II/III mulai dari bab Normal/Waspada/Siaga, chip benar/salah, suara + ulangi suara, rangkuman, main lagi
 - [ ] Tas Siaga Bencana v2: 17 pilihan dikocok, 11 benar +10, salah membuka overlay silang + suara, modal menang, skor tertinggi tercatat saat misi selesai
-- [ ] Jalur Aman: 5 level, 3 nyawa, garis awan panas, jemput warga, skor tertinggi tercatat tiap menang level
+- [ ] Jalur Aman Mode Ekstrem: 4 level (tas siaga, banjir lahar, hujan abu, tsunami), 3 nyawa, peta graf 24 titik diacak, skor tertinggi tercatat tiap menang level
 - [ ] Menu Game: skor tertinggi kedua game tampil benar sesudah keluar-masuk
 - [ ] Tombol kembali di semua layar, game berhenti saat aplikasi ke latar
 - [ ] Ukuran layar kecil/besar, teks terbaca (aksesibilitas)

@@ -21,7 +21,7 @@ Dua kunci, keduanya Int, nilai awal 0:
 | Kunci | Isi | Kapan ditulis |
 |---|---|---|
 | `skor_tertinggi_tas_siaga` | Skor misi Tas Siaga Bencana v2 terbaik | Saat 11 barang benar terkumpul dan misi selesai. Kunci lama dipertahankan agar rekor versi sebelumnya tetap terbaca. |
-| `skor_tertinggi_jalur_aman` | Total skor kumulatif Jalur Aman terbaik | Setiap menang level, dari total kumulatif sampai level itu. |
+| `skor_tertinggi_jalur_aman` | Total skor kumulatif Jalur Aman Mode Ekstrem terbaik | Setiap menang level dari 4 levelnya, dari total kumulatif sampai level itu. Kunci lama dipertahankan agar rekor versi sebelumnya tetap terbaca. |
 
 Aturan timpa sama untuk keduanya: hanya ditulis bila nilai baru lebih besar dari rekor lama. Rekor tidak pernah turun. Selesai satu level Jalur Aman lalu keluar tetap tercatat. Menu Game membaca keduanya. Nilai 0 ditampilkan sebagai belum ada skor.
 

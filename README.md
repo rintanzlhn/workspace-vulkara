@@ -13,7 +13,7 @@ Vulkara adalah aplikasi belajar tentang erupsi Gunung Anak Krakatau. Isinya meng
 - **Video Materi** — 17 video pendek yang dibagi tiga bagian: **Sebelum Erupsi**, **Saat Erupsi**, dan **Setelah Erupsi**. Ditutup dengan rangkuman dan penutup.
 - **Simulasi Animasi** — belajar mengambil keputusan yang aman saat status gunung berubah, dari Normal, Waspada, Siaga, sampai erupsi. Setiap pilihan ada akibatnya, dan ada suara yang membacakan ceritanya.
 - **Game Tas Siaga** — menemukan 11 barang yang benar untuk tas siaga dari 17 pilihan.
-- **Game Jalur Aman** — mencari jalan keluar yang aman menuju titik kumpul, sambil membantu warga di perjalanan.
+- **Game Jalur Aman: Mode Ekstrem** — berlari ke titik kumpul melewati 4 level berbeda: tas siaga, banjir lahar, hujan abu, dan tsunami. Petanya diacak setiap main, nyawanya 3.
 - **Kara si Gunung Siaga** — maskot gunung kecil yang menemani belajar di dalam aplikasi.
 
 Skor tertinggi dari kedua game tersimpan di HP, jadi bisa dilihat lagi kapan pun.

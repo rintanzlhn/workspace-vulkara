@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jalur Aman: Mode Ekstrem</title>
+<meta name="claude:search" content="Game strategi mitigasi erupsi Gunung Anak Krakatau berbahasa Indonesia untuk ponsel. Pemain mengetuk titik di peta jalan, berpacu dengan waktu melewati empat level dengan tampilan berbeda: tas siaga, banjir lahar, hujan abu, dan tsunami.">
+<style>
+:root{box-sizing:border-box;--bg:#eef3ea;--card:#fff;--tx:#1d2b22;--road:#98a58f;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111a17;--card:#1d2a25;--tx:#e8f2ea;--road:#66786c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a17;--card:#1d2a25;--tx:#e8f2ea;--road:#66786c}
+*{box-sizing:border-box;user-select:none}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif}
+#app{max-width:440px;height:100%;margin:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.card{margin:auto 0;background:var(--card);border-radius:18px;padding:18px;border-top:6px solid var(--ac,#e8590c);overflow:auto}
+h1,h2{margin:0 0 8px;line-height:1.15}
+button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:10px;font:700 16px system-ui;background:var(--ac,#e8590c);color:#fff}
+.back{background:var(--card);color:var(--tx);border:2px solid var(--ac,#e8590c)}
+#top{display:flex;gap:8px;align-items:center;font-weight:700}#top button{width:auto;margin:0;padding:7px 12px;font-size:14px}
+#hud{display:flex;justify-content:space-between;font-weight:700;gap:6px}
+svg{flex:1;min-height:0;width:100%;touch-action:manipulation;border-radius:18px;background:var(--map,transparent)}
+text{text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#msg{background:var(--card);border-radius:10px;padding:8px 10px;min-height:56px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $=i=>document.getElementById(i),R=n=>Math.floor(Math.random()*n);
+const LV=[
+{n:'Waspada: tas siaga',d:'Ambil 🎒 tas dan 📄 dokumen sebelum ke titik kumpul. Jalan bisa tertutup mendadak.',need:['🎒','📄'],f:1.7,x:4,ev:9,tip:'Siapkan tas siaga sebelum keadaan darurat.'},
+{n:'Siaga: banjir lahar',d:'Jalur biru 🌊 terbuka 4 detik lalu tertutup 3 detik. Baca iramanya, baru melangkah.',need:['🎒'],f:1.65,x:5,ev:8,flood:8,tip:'Lahar mengikuti sungai dan lembah. Jauhi alirannya.'},
+{n:'Awas: hujan abu',d:'Kabut abu! Bahaya hanya terlihat dari dekat. Napas terus berkurang, cari 😷 secepatnya.',need:['💊'],f:1.55,x:6,ev:7,fog:1,tip:'Pakai masker dan kacamata saat hujan abu.'},
+{n:'Darurat: tsunami',d:'Sekarang larinya dari PANTAI ke BUKIT! Gelombang naik dari bawah dan gempa sering memutus jalan. Satu ⛺ adalah info hoaks.',need:[],f:1.4,x:6,ev:4,sea:1,tip:'Setelah gemuruh atau laut tampak aneh, segera ke tempat tinggi.'}];
+let lv=0,lives=3,score=0,E,N,cur,mv,need,T,el,run=0,mask,br,carry,goals,fake,items,nextEv,last,L;
+const TH=[
+{c:['#dff3d8','#fff','#1e3a20','#b08d57','#2b8a3e','#f4fbe9'],deco:['🌴','🏡','🌾'],shape:'kotak',w:8},
+{c:['#3b2a20','#584032','#fff1e0','#c9a37c','#d9480f','#6b4f3a'],deco:['🪨','🌿','💧'],shape:'bulat',w:11},
+{c:['#2b2d31','#43464d','#f1f3f5','#adb5bd','#7048e8','#5c5f66'],deco:['☁️','🌫️','🏚️'],shape:'segi6',w:4},
+{c:['#050d24','#132347','#e7f0ff','#5c7cbf','#0b7285','#0c1a3d'],deco:['✨','🌙','🌊'],shape:'wajik',w:6}];
+function theme(i){['--bg','--card','--tx','--road','--ac','--map'].forEach((v,k)=>{const s=document.documentElement.style;i<0?s.removeProperty(v):s.setProperty(v,TH[i].c[k])})}
+function node(x,y,a){const s=TH[lv].shape;if(s=='bulat')return`<circle cx="${x}" cy="${y}" r="17" ${a}/>`;if(s=='kotak')return`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="8" ${a}/>`;const p=s=='wajik'?[[0,-21],[21,0],[0,21],[-21,0]]:[[-10,-18],[10,-18],[20,0],[10,18],[-10,18],[-20,0]];return`<polygon points="${p.map(q=>(x+q[0])+','+(y+q[1])).join(' ')}" ${a}/>`}
+const X=i=>45+(i%4)*83,Y=i=>{const y=55+Math.floor(i/4)*68;return L.sea?450-y:y};
+let pts=[];
+function card(h,b,fn,back){run++;$('app').innerHTML=`<div class="card">${h}<button id="b">${b}</button>${back?'<button id="k" class="back">← Kembali</button>':''}</div>`;$('b').onclick=fn;if(back)$('k').onclick=back}
+function home(){theme(-1);lv=0;lives=3;score=0;pts=[];card('<div style="font-size:60px">🌋</div><h1>Jalur Aman: Mode Ekstrem</h1><p>4 level dengan aturan dan tampilan berbeda, 3 nyawa. Peta diacak setiap main.</p><p>Ketuk titik bergaris untuk berlari. Angka di jalan adalah lama tempuh (detik).</p>','Mulai',intro)}
+function intro(){L=LV[lv];theme(lv);card(`<h2>Level ${lv+1}. ${L.n}</h2><p>${L.d}</p>`,'Lari!',start,()=>{if(lv){lv--;intro()}else home()})}
+const other=(e,a)=>e.a==a?e.b:e.b==a?e.a:-1;
+function dist(s){const d=Array(24).fill(1e9),seen=new Set();d[s]=0;
+for(;;){let u=-1;d.forEach((v,i)=>{if(!seen.has(i)&&v<1e9&&(u<0||v<d[u]))u=i});if(u<0)return d;seen.add(u);
+for(const e of E){const v=other(e,u);if(v>=0&&e.t!='x')d[v]=Math.min(d[v],d[u]+e.w+(e.t=='s'?2:0))}}}
+function solve(s,q){const d=dist(s);if(!q.length)return Math.min(...goals.filter(g=>g!=fake).map(g=>d[g]));
+return Math.min(...q.map((n,i)=>d[n]+solve(n,q.filter((_,j)=>j!=i))))}
+function start(){E=[];for(let i=0;i<24;i++){const c=i%4,add=b=>E.push({a:i,b,w:2+R(3),t:''});
+if(c<3)add(i+1);if(i<20){add(i+4);if(c<3&&Math.random()<.3)add(i+5)}}
+cur=1+R(2);goals=[20,23];fake=L.sea?goals[R(2)]:-1;items={};need=[];
+const free=()=>{let n;do n=4+R(16);while(items[n]);return n};
+L.need.forEach(s=>{const n=free();items[n]=s;need.push(n)});
+if(L.fog)items[4+R(4)]='😷';items[free()]='📻';
+const mark=(k,t)=>{for(let tries=0;k&&tries<200;tries++){const e=E[R(E.length)];if(e.t)continue;e.t=t;if(t=='x'&&solve(cur,need)>=1e9)e.t='';else k--}};
+mark(L.x,'x');mark(5,'s');mark(L.flood||0,'f');E.forEach(e=>e.o=R(7));
+T=Math.ceil(solve(cur,need)*L.f*(L.slow?1.25:1))+3;
+el=0;mv=null;mask=false;br=100;carry=0;nextEv=L.ev;
+$('app').innerHTML='<div id="top"><button id="k" class="back">← Kembali</button><span></span></div><div id="hud"></div><svg id="s" viewBox="0 0 340 450"></svg><div id="msg" role="status"></div>';
+$('k').onclick=intro;$('top').lastChild.textContent=L.n;say(L.d);$('s').onpointerdown=ev=>{const n=ev.target.dataset.n;if(n!=null)go(+n)};
+last=performance.now();const id=++run;(function loop(t){if(id!=run)return;tick(Math.min(.1,Math.max(0,(t-last)/1000)));last=t;if(id==run){draw();requestAnimationFrame(loop)}})(last)}
+function say(t){$('msg').textContent=t}
+const shut=e=>e.t=='x'||(e.t=='f'&&(el+e.o)%7>=4);
+const front=()=>Math.max(0,el-T*.25)/(T*.75)*4.6-.6;
+function go(n){if(mv)return;const e=E.find(e=>other(e,cur)==n);if(!e)return;
+if(shut(e)){el+=2;return say(e.t=='f'?'🌊 Lahar sedang mengalir! Tunggu surut. (-2 detik)':'⛔ Jalan tertutup! (-2 detik)')}
+if(Math.floor(n/4)<front())return say('Titik itu sudah tersapu bahaya!');
+mv={to:n,p:0,d:(e.w+(e.t=='s'?2:0))*(1+carry*.25)}}
+function tick(dt){el+=dt;
+if(L.fog&&mv){br-=dt*(mask?1:6);if(br<=0)return end('Napasmu habis karena abu.')}
+if(el>=nextEv){nextEv+=L.ev;const o=E.filter(e=>!e.t&&!e.warn);if(o.length){const e=o[R(o.length)];e.warn=el+3;say(L.sea?'⚠️ Gempa! Jalan bertanda akan putus.':'⚠️ Awas, jalan bertanda akan tertutup!')}}
+for(const e of E)if(e.warn&&el>=e.warn){e.warn=0;const old=e.t;e.t='x';const busy=mv&&other(e,cur)==mv.to;if(busy||solve(mv?mv.to:cur,need)>=1e9)e.t=old}
+if(mv){mv.p+=dt/mv.d;if(mv.p>=1){cur=mv.to;mv=null;const r=run;arrive();if(r!=run)return}}
+if(Math.floor((mv?mv.to:cur)/4)<front()&&!mv)return end(L.sea?'Gelombang mencapai posisimu.':'Awan panas menyapu posisimu.');
+if(el>=T)end('Waktu habis.')}
+function arrive(){const s=items[cur];if(s){delete items[cur];need=need.filter(n=>n!=cur);
+if(s=='📻'){T+=4;say('📻 Info resmi dari BPBD: +4 detik!')}else if(s=='😷'){mask=true;say('😷 Masker terpakai.')}
+else{if(L.slow)carry++;say(s+' berhasil diamankan.')}}
+if(goals.includes(cur)){if(cur==fake){goals=goals.filter(g=>g!=cur);fake=-1;el+=3;say('💬 Itu hoaks! Cari titik kumpul satunya. (-3 detik)')}
+else if(need.length)say('Belum lengkap! Masih ada yang harus diambil.');else win()}}
+function draw(){const f=front(),near=n=>!L.fog||n==cur||E.some(e=>other(e,cur)==n);
+let h='';for(let i=0;i<15;i++)h+=`<text x="${86+(i%3)*83}" y="${89+Math.floor(i/3)*68}" font-size="18" opacity=".55">${TH[lv].deco[(i*2+Math.floor(i/3))%3]}</text>`;for(const e of E){const seen=!L.fog||e.a==cur||e.b==cur,t=seen?e.t:'',c=e.warn?'#f59f00':t=='x'?'#e03131':t=='f'?(shut(e)?'#1c6fd1':'#74c0fc'):'var(--road)',mx=(X(e.a)+X(e.b))/2,my=(Y(e.a)+Y(e.b))/2;
+h+=`<path d="M${X(e.a)} ${Y(e.a)}L${X(e.b)} ${Y(e.b)}" stroke="${c}" stroke-width="${TH[lv].w}" ${t=='x'?'stroke-dasharray="3 8"':''}/><text x="${mx}" y="${my}" font-size="11" fill="var(--tx)">${e.warn?'⚠️':t=='x'?'⛔':t=='f'?'🌊':t=='s'?'🌫️'+(e.w+2):e.w}</text>`}
+for(let i=0;i<24;i++){const open=!mv&&E.some(e=>other(e,cur)==i);
+h+=node(X(i),Y(i),`fill="${goals.includes(i)?'#2f9e44':'var(--card)'}" stroke="${open?'#ffd43b':'var(--road)'}" stroke-width="${open?3:1}" ${open?'stroke-dasharray="5 3"':''}`)+`<text x="${X(i)}" y="${Y(i)}" font-size="18">${goals.includes(i)?'⛺':near(i)?items[i]||'':''}</text><circle data-n="${i}" cx="${X(i)}" cy="${Y(i)}" r="28" fill="transparent"/>`}
+const fy=55+f*68,hh=Math.max(0,fy);h+=`<rect y="${L.sea?450-hh:0}" width="340" height="${hh}" fill="${L.sea?'#1971c2':'#e03131'}" opacity=".4" pointer-events="none"/><text x="20" y="${L.sea?430:20}" font-size="24">${L.sea?'🌊':'🌋'}</text>`;
+const p=mv?mv.p:0,to=mv?mv.to:cur;h+=`<text x="${X(cur)+(X(to)-X(cur))*p}" y="${Y(cur)+(Y(to)-Y(cur))*p}" font-size="26">${mask?'😷':'🏃'}</text>`;
+$('s').innerHTML=h;
+$('hud').innerHTML=`<span>L${lv+1} ${'❤️'.repeat(lives)}</span><span>⏱️ ${Math.max(0,Math.ceil(T-el))}</span><span>${L.fog?'Napas '+Math.ceil(br):need.map(n=>items[n]).join('')||'⛺'}</span><span>${score} poin</span>`}
+function end(why){lives--;card(`<h2>${why}</h2><p>💡 ${L.tip}</p><p>Nyawa tersisa: ${lives}</p>`,lives?'Ulangi level':'Mulai dari awal',lives?intro:home,lives?intro:null)}
+function win(){const left=T-el,star=left>T*.3?3:left>T*.15?2:1,p=100+Math.round(left*10);pts[lv]=p;score=pts.reduce((a,b)=>a+(b||0),0);const done=lv==3;
+card(`<h2>${done?'Kamu menuntaskan semua misi!':'Selamat!'}</h2><div style="font-size:34px">${'⭐'.repeat(star)}</div><p>+${p} poin, total ${score}.</p><p>💡 ${L.tip}</p>${done?'<p><b>Kenali bahaya, siapkan diri, utamakan keselamatan.</b></p>':''}`,done?'Main lagi':'Level berikutnya',done?home:()=>{lv++;intro()},intro)}
+home();
+</script>
+</body>
+</html>
