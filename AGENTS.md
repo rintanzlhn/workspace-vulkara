@@ -146,3 +146,20 @@ Jika AI mendeteksi bahwa ini adalah proyek atau *workspace* baru, AI **wajib** s
 - Standar di atas **bukan** undangan untuk rename/refactor file yang sudah ada.
 - Kalau file lama belum ikut standar (nama beda, logic di page, modal legacy, dll.) — **biarkan**. Hanya file/fitur **baru** yang wajib ikut.
 - Jangan sentuh kode existing kecuali user **minta eksplisit**.
+
+
+## Standar Nama File Dokumen (Rizky, 26 Des 2026)
+
+Nama file dokumen proyek memakai Bahasa Inggris: `AGENTS.md`, `PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `DECISIONS.md`, `CHANGELOG.md`. Tidak ada `ROADMAP.md` dan tidak ada `TESTING.md`. `TECH_STACK.md` adalah file terpisah; mengganti stack tanpa izin Rizky dilarang.
+
+Dokumen baru wajib memakai nama standar di atas. Dokumen lama bernama Indonesia di workspace ini (mis. `ARCHITECTURE.md`, `TODO.md`, `HANDOFF.md`, `DAFTAR HALAMAN.md`) adalah padanan dokumen standar sampai Rizky memerintahkan rename; jangan membuat file duplikat dengan nama baru untuk isi yang sama.
+
+Wajib dibaca sesuai jenis pekerjaan, bukan semuanya setiap kali:
+
+- Semua pekerjaan: `AGENTS.md` ini dan `TASKS.md`/`TODO.md` bila ada.
+- Fitur/ruang lingkup: `PRD.md` dan `DECISIONS.md` bila ada.
+- Stack/arsitektur: `TECH_STACK.md` dan `ARCHITECTURE.md`/`ARCHITECTURE.md` bila ada.
+- Data: `DATABASE.md` bila ada. API: `API.md` bila ada.
+- UI/desain: `DESIGN.md` bila ada.
+- Auth, data pengguna, unggahan, API, deploy: `SECURITY.md` bila ada; bila belum ada dan pekerjaan menyentuh area itu, buat dari brief `BRIEF_BUAT_SECURITY.md` atau laporkan ketiadaannya.
+- Selesai pekerjaan: perbarui `TASKS.md`/`TODO.md`, catat keputusan penting di `DECISIONS.md`, dan perubahan rilis di `CHANGELOG.md` bila file-file itu ada.

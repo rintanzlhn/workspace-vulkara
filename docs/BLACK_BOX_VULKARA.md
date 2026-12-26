@@ -6,7 +6,7 @@ logika Tas Siaga dan Jalur Aman termasuk 200 kali acak per level,
 katalog 17 video, data simulasi 11 bab, skor per level dan migrasi
 skor lama, pengunduh resumable, widget Splash/Beranda/Video/Simulasi),
 `flutter build web --release` hijau lokal. Audit paritas akhir terhadap
-DAFTAR_HALAMAN.md, DECISIONS.md, dan 3 HTML game: 10 layar, label,
+PAGES.md, DECISIONS.md, dan 3 HTML game: 10 layar, label,
 palet biru samudra, logika, skor per level, TTS id-ID, unduhan
 resumable, dan migrasi data instalasi lama sama. Build APK diverifikasi
 CI GitHub Actions (testing, debug, release); artifact debug master
