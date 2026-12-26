@@ -150,7 +150,7 @@ Jika AI mendeteksi bahwa ini adalah proyek atau *workspace* baru, AI **wajib** s
 
 ## Standar Nama File Dokumen (Rizky, 26 Des 2026)
 
-Nama file dokumen proyek memakai Bahasa Inggris: `AGENTS.md`, `PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `DECISIONS.md`, `CHANGELOG.md`. Tidak ada `ROADMAP.md` dan tidak ada `TESTING.md`. `TECH_STACK.md` adalah file terpisah; mengganti stack tanpa izin Rizky dilarang.
+Nama file dokumen proyek memakai Bahasa Inggris: `AGENTS.md`, `PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `DECISIONS.md`, `CHANGELOG.md`. Tidak ada `ROADMAP.md` dan tidak ada `TESTING.md`. Letaknya: `AGENTS.md` dan `README.md` di root repo workspace; dokumen standar lainnya (`PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `DECISIONS.md`, `CHANGELOG.md`, `PAGES.md`) di folder `docs/` repo workspace. `TECH_STACK.md` adalah file terpisah; mengganti stack tanpa izin Rizky dilarang.
 
 Dokumen baru wajib memakai nama standar di atas. Dokumen lama bernama Indonesia di workspace ini (mis. `ARCHITECTURE.md`, `TODO.md`, `HANDOFF.md`, `DAFTAR HALAMAN.md`) adalah padanan dokumen standar sampai Rizky memerintahkan rename; jangan membuat file duplikat dengan nama baru untuk isi yang sama.
 
