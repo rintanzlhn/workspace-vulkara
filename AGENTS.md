@@ -164,6 +164,23 @@ Wajib dibaca sesuai jenis pekerjaan, bukan semuanya setiap kali:
 - Auth, data pengguna, unggahan, API, deploy: `SECURITY.md` bila ada; bila belum ada dan pekerjaan menyentuh area itu, buat dari brief `BRIEF_BUAT_SECURITY.md` atau laporkan ketiadaannya.
 - Selesai pekerjaan: perbarui `TASKS.md`/`TODO.md`, catat keputusan penting di `DECISIONS.md`, dan perubahan rilis di `CHANGELOG.md` bila file-file itu ada.
 
+### Ceklis Dokumen Standar (ada / belum)
+
+Di awal pekerjaan, agent wajib mencari file dokumen standar di folder `docs/` repo workspace ini dan memperbarui ceklis ini sesuai keadaan nyata (centang = sudah ada, kosong = belum ada):
+
+- [ ] `docs/PRD.md` — brief: `BRIEF_BUAT_PRD.md`
+- [ ] `docs/TECH_STACK.md`
+- [ ] `docs/TASKS.md`
+- [x] `docs/ARCHITECTURE.md` — brief: `BRIEF_BUAT_ARSITEKTUR.md`
+- [x] `docs/DATABASE.md` — brief: `BRIEF_BUAT_DATABASE.md`
+- [ ] `docs/API.md` — brief: `BRIEF_BUAT_KONTRAK_API.md`
+- [ ] `docs/DESIGN.md`
+- [ ] `docs/SECURITY.md` — brief: `BRIEF_BUAT_SECURITY.md`
+- [x] `docs/DECISIONS.md`
+- [ ] `docs/CHANGELOG.md`
+
+**Bila ada dokumen yang belum ada, agent wajib menanyakan ke Rizky apakah dokumen itu segera dibuat**, dan bila Rizky menyetujui, membuatnya dengan tetap membaca file brief-nya lebih dulu (pemetaan brief ada di ceklis di atas; dokumen tanpa brief dibuat mengikuti format dokumen standar proyek ini). Jangan membuat dokumen yang belum ada tanpa persetujuan Rizky, dan jangan mengarang isinya — ikuti brief dan fakta proyek. Setelah dokumen dibuat, centang ceklis ini pada pekerjaan yang sama, lalu commit dan push.
+
 ## Aturan File .md dan Folder docs/ (Rizky, 27 Des 2026)
 
 File `.md` proyek — termasuk `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, dan seluruh isi folder `docs/` — **tidak boleh di-gitignore** dan **wajib di-commit serta di-push**. Satu-satunya pengecualian adalah folder `@agents/`/`.agents/` (pustaka skill, cukup lokal saja; sumber kebenarannya repo `rzkyfhrzi21/ai`) dan file `.md` milik dependensi (`node_modules/`, `vendor/`).
