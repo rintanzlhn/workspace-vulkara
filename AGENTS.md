@@ -27,7 +27,7 @@ AI **DILARANG KERAS** membaca secara otomatis (*auto-read*) seluruh file di fold
 >
 > ✅ **Skill Aktif Default (WAJIB DIBACA):** `@agents/AI-SKILLS/ANTISLOP_SKILLS` aktif secara default dan **WAJIB dibaca serta diterapkan** tanpa perlu menunggu permintaan eksplisit (baca `antislop/SKILL.md` sebagai filter inti beserta sub-skill relevan sesuai tugas).
 >
-> ✅ **Skill Alur Kerja Diizinkan (`SUPERPOWERS`):** `@agents/AI-SKILLS/SUPERPOWERS` **TIDAK termasuk daftar larangan** dan **diizinkan dibaca otomatis** sesuai alur kerja tugas (`brainstorming`, `writing-plans`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, dll).
+> ✅ **Skill Alur Kerja Aktif Default (`SUPERPOWERS`):** `@agents/AI-SKILLS/SUPERPOWERS` **aktif secara default** dan **wajib diterapkan pada setiap pekerjaan** sesuai alur kerja tugas (`brainstorming`, `writing-plans`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, dll), tanpa menunggu diminta user — sejajar dengan Antislop yang juga aktif default.
 
 ---
 
@@ -59,7 +59,7 @@ AI **DILARANG KERAS** membaca secara otomatis (*auto-read*) seluruh file di fold
 - **📁 CLONING-SKILLS**: *(DIBACA HANYA JIKA USER MEMINTA EKSPLISIT)*
   - Panduan dan alur kerja reverse-engineering & cloning website pixel-perfect (inspeksi DOM/CSS computed style, ekstraksi aset/state/animasi, pembuatan spec komponen, dan parallel dispatch). Source repositori juga tersedia di `library/skills/cloning-website`.
 
-- **📁 SUPERPOWERS**: *(BOLEH DIBACA OTOMATIS SESUAI KONTEKS TUGAS)*
+- **📁 SUPERPOWERS**: *(AKTIF DEFAULT — WAJIB DITERAPKAN SESUAI ALUR KERJA TUGAS)*
   - `SUPERPOWERS_SKILLS.md` & subfolder skill (`using-superpowers`, `brainstorming`, `using-git-worktrees`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `receiving-code-review`, `verification-before-completion`, `finishing-a-development-branch`, `writing-skills`). Source repositori tersimpan di `library/skills/superpowers`.
 
 - **📁 AGENT_SKILLS**: *(DIBACA HANYA JIKA USER MEMINTA EKSPLISIT)*
