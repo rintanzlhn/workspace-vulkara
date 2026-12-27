@@ -22,3 +22,6 @@ NAMESERVER.txt
 PRIVASI/
 
 *.zip
+
+# Pustaka skill lokal saja, tidak di-push (Rizky, 27 Des 2026)
+.agents/

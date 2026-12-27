@@ -163,3 +163,7 @@ Wajib dibaca sesuai jenis pekerjaan, bukan semuanya setiap kali:
 - UI/desain: `DESIGN.md` bila ada.
 - Auth, data pengguna, unggahan, API, deploy: `SECURITY.md` bila ada; bila belum ada dan pekerjaan menyentuh area itu, buat dari brief `BRIEF_BUAT_SECURITY.md` atau laporkan ketiadaannya.
 - Selesai pekerjaan: perbarui `TASKS.md`/`TODO.md`, catat keputusan penting di `DECISIONS.md`, dan perubahan rilis di `CHANGELOG.md` bila file-file itu ada.
+
+## Aturan File .md dan Folder docs/ (Rizky, 27 Des 2026)
+
+File `.md` proyek — termasuk `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, dan seluruh isi folder `docs/` — **tidak boleh di-gitignore** dan **wajib di-commit serta di-push**. Satu-satunya pengecualian adalah folder `@agents/`/`.agents/` (pustaka skill, cukup lokal saja; sumber kebenarannya repo `rzkyfhrzi21/ai`) dan file `.md` milik dependensi (`node_modules/`, `vendor/`).
