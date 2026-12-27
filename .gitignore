@@ -17,8 +17,7 @@ build/
 OmniRoute/
 
 # Config & Agent Metadata
-CLAUDE.md
-GEMINI.md
+# File .md (AGENTS.md/CLAUDE.md/GEMINI.md/dokumen) tidak boleh di-ignore, wajib di-push (Rizky, 27 Des 2026)
 NAMESERVER.txt
 PRIVASI/
 
