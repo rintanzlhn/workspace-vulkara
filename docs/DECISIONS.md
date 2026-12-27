@@ -169,4 +169,8 @@ arsitektur, aset aplikasi hanya 2,2 MB.
 | 2 | versionCode | Dasar tetap nomor run; Flutter menambah kode ABI x 1000 per APK split, jadi antar-ABI tidak bentrok dan urutan antar-run tetap naik |
 | 3 | Gerbang | Tetap di belakang testing commit sama; versi otomatis (versionName memuat commit) tidak berubah |
 | 4 | Tanpa secret | Jalur peringatan tetap: workflow selesai hijau dengan peringatan, tanpa artifact, sampai 4 secret keystore diisi Rizky sendiri. Sesudah diisi, push master berikutnya (atau run manual) menghasilkan tiga artifact split di atas |
-| 5 | Debug | APK debug tetap universal untuk uji satu file semua HP |
+| 5 | Debug | APK debug tetap universal untuk uji satu file semua HP (workflow debug dihapus 27 Des 2026; baris ini catatan historis) |
+
+## 11. Workflow debug dihapus 2026-12-27
+
+Keputusan user: hapus workflow debug semua proyek mobile, sisakan testing + release. `.github/workflows/build-apk-debug.yml` dihapus dari repo kode; referensi di workflow tersisa dan ARCHITECTURE.md diperbarui. Plan/spec historis tidak diubah.

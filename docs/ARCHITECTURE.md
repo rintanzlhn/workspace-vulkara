@@ -81,6 +81,6 @@ Dua perbaikan dari audit ikut masuk: progress bar Splash tampil sejak unduhan pe
 
 ## 5. CI/CD dan preview
 
-Tiga workflow GitHub Actions: `testing.yml` (`flutter analyze --no-fatal-infos` dan `flutter test`), `build-apk-debug.yml`, dan `build-apk-release.yml`. Push master menjalankan testing dulu; build debug dan release menyusul lewat `workflow_run` hanya bila testing commit yang sama lulus. Versi otomatis: versionCode dari nomor run, versionName `1.0-<commit pendek>`, artifact `vulkara-debug-<commit>` dan `vulkara-release-<commit>`. Release ditandatangani 4 secret keystore yang diisi Rizky sendiri; tanpa secret, workflow release selesai dengan peringatan dan tanpa APK.
+Dua workflow GitHub Actions: `testing.yml` (`flutter analyze --no-fatal-infos` dan `flutter test`) dan `build-apk-release.yml` (workflow debug dihapus 27 Des 2026 atas perintah user; sisakan testing + release). Push master menjalankan testing dulu; build release menyusul lewat `workflow_run` hanya bila testing commit yang sama lulus. Versi otomatis: versionCode dari nomor run, versionName `1.0-<commit pendek>`, artifact `vulkara-release-<commit>-<abi>`. Release ditandatangani 4 secret keystore yang diisi Rizky sendiri; tanpa secret, workflow release selesai dengan peringatan dan tanpa APK.
 
 Preview web dibangun dari master (`flutter build web --release`) dan dionlinekan ke https://vulkara.6666.web.id untuk melihat tampilan dan testing tanpa install HP.

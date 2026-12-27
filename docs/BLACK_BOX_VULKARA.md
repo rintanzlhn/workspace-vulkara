@@ -9,13 +9,13 @@ skor lama, pengunduh resumable, widget Splash/Beranda/Video/Simulasi),
 PAGES.md, DECISIONS.md, dan 3 HTML game: 10 layar, label,
 palet biru samudra, logika, skor per level, TTS id-ID, unduhan
 resumable, dan migrasi data instalasi lama sama. Build APK diverifikasi
-CI GitHub Actions (testing, debug, release); artifact debug master
-dicatat di laporan peralihan. Preview tampilan:
+CI GitHub Actions (testing + release; workflow debug dihapus
+27 Des 2026); artifact release master dicatat di laporan peralihan. Preview tampilan:
 https://vulkara.6666.web.id (unduhan video tidak tersedia di web).
 
 Checklist manual di HP (langkah akhir, oleh Rizky — belum dikerjakan,
 build hijau belum berarti selesai):
-- [ ] Install APK debug master; nama aplikasi "Vulkara" (tanpa akhiran)
+- [ ] Install APK release master (arm64-v8a); nama aplikasi "Vulkara" (tanpa akhiran)
 - [ ] Splash: 3 video pertama terunduh dengan progress sejak awal, tombol Lewati bekerja
 - [ ] Beranda: banner slider, 3 menu vertikal, catatan sumber resmi, versi tampil
 - [ ] Video Materi: 3 kategori, daftar 17 video, status Sudah tersimpan/Ketuk untuk mengunduh + ukuran
