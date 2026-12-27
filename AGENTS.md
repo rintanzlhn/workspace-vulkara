@@ -150,7 +150,7 @@ Jika AI mendeteksi bahwa ini adalah proyek atau *workspace* baru, AI **wajib** s
 
 ## Standar Nama File Dokumen (user, 26 Des 2026)
 
-Nama file dokumen proyek memakai Bahasa Inggris: `AGENTS.md`, `PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `DECISIONS.md`, `CHANGELOG.md`. Tidak ada `ROADMAP.md` dan tidak ada `TESTING.md`. Letaknya: semua file `.md` di folder `docs/` repo workspace, kecuali file instruksi/pintu masuk di root: `AGENTS.md`, `README.md`, `CLAUDE.md`, dan `GEMINI.md`. `TECH_STACK.md` adalah file terpisah; mengganti stack tanpa izin user dilarang.
+Nama file dokumen proyek memakai Bahasa Inggris: `AGENTS.md`, `PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `TESTING.md`, `DECISIONS.md`, `CHANGELOG.md`. Tidak ada `ROADMAP.md`. Letaknya: semua file `.md` di folder `docs/` repo workspace, kecuali file instruksi/pintu masuk di root: `AGENTS.md`, `README.md`, `CLAUDE.md`, dan `GEMINI.md`. `TECH_STACK.md` adalah file terpisah; mengganti stack tanpa izin user dilarang.
 
 Dokumen baru wajib memakai nama standar di atas. Dokumen lama bernama Indonesia di workspace ini (mis. `ARCHITECTURE.md`, `TODO.md`, `HANDOFF.md`, `DAFTAR HALAMAN.md`) adalah padanan dokumen standar sampai user memerintahkan rename; jangan membuat file duplikat dengan nama baru untuk isi yang sama.
 
@@ -176,6 +176,7 @@ Di awal pekerjaan, agent wajib mencari file dokumen standar di folder `docs/` re
 - [ ] `docs/API.md` — brief: `BRIEF_BUAT_KONTRAK_API.md`
 - [ ] `docs/DESIGN.md`
 - [ ] `docs/SECURITY.md` — brief: `BRIEF_BUAT_SECURITY.md`
+- [ ] `docs/TESTING.md` — brief: `BRIEF_UNIT_TEST.md`
 - [x] `docs/DECISIONS.md`
 - [ ] `docs/CHANGELOG.md`
 
