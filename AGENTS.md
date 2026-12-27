@@ -148,11 +148,11 @@ Jika AI mendeteksi bahwa ini adalah proyek atau *workspace* baru, AI **wajib** s
 - Jangan sentuh kode existing kecuali user **minta eksplisit**.
 
 
-## Standar Nama File Dokumen (Rizky, 26 Des 2026)
+## Standar Nama File Dokumen (user, 26 Des 2026)
 
-Nama file dokumen proyek memakai Bahasa Inggris: `AGENTS.md`, `PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `DECISIONS.md`, `CHANGELOG.md`. Tidak ada `ROADMAP.md` dan tidak ada `TESTING.md`. Letaknya: semua file `.md` di folder `docs/` repo workspace, kecuali file instruksi/pintu masuk di root: `AGENTS.md`, `README.md`, `CLAUDE.md`, dan `GEMINI.md`. `TECH_STACK.md` adalah file terpisah; mengganti stack tanpa izin Rizky dilarang.
+Nama file dokumen proyek memakai Bahasa Inggris: `AGENTS.md`, `PRD.md`, `TECH_STACK.md`, `TASKS.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `SECURITY.md`, `DECISIONS.md`, `CHANGELOG.md`. Tidak ada `ROADMAP.md` dan tidak ada `TESTING.md`. Letaknya: semua file `.md` di folder `docs/` repo workspace, kecuali file instruksi/pintu masuk di root: `AGENTS.md`, `README.md`, `CLAUDE.md`, dan `GEMINI.md`. `TECH_STACK.md` adalah file terpisah; mengganti stack tanpa izin user dilarang.
 
-Dokumen baru wajib memakai nama standar di atas. Dokumen lama bernama Indonesia di workspace ini (mis. `ARCHITECTURE.md`, `TODO.md`, `HANDOFF.md`, `DAFTAR HALAMAN.md`) adalah padanan dokumen standar sampai Rizky memerintahkan rename; jangan membuat file duplikat dengan nama baru untuk isi yang sama.
+Dokumen baru wajib memakai nama standar di atas. Dokumen lama bernama Indonesia di workspace ini (mis. `ARCHITECTURE.md`, `TODO.md`, `HANDOFF.md`, `DAFTAR HALAMAN.md`) adalah padanan dokumen standar sampai user memerintahkan rename; jangan membuat file duplikat dengan nama baru untuk isi yang sama.
 
 Wajib dibaca sesuai jenis pekerjaan, bukan semuanya setiap kali:
 
@@ -179,8 +179,8 @@ Di awal pekerjaan, agent wajib mencari file dokumen standar di folder `docs/` re
 - [x] `docs/DECISIONS.md`
 - [ ] `docs/CHANGELOG.md`
 
-**Bila ada dokumen yang belum ada, agent wajib menanyakan ke Rizky apakah dokumen itu segera dibuat**, dan bila Rizky menyetujui, membuatnya dengan tetap membaca file brief-nya lebih dulu (pemetaan brief ada di ceklis di atas; dokumen tanpa brief dibuat mengikuti format dokumen standar proyek ini). Jangan membuat dokumen yang belum ada tanpa persetujuan Rizky, dan jangan mengarang isinya — ikuti brief dan fakta proyek. Setelah dokumen dibuat, centang ceklis ini pada pekerjaan yang sama, lalu commit dan push.
+**Bila ada dokumen yang belum ada, agent wajib menanyakan ke user apakah dokumen itu segera dibuat**, dan bila user menyetujui, membuatnya dengan tetap membaca file brief-nya lebih dulu (pemetaan brief ada di ceklis di atas; dokumen tanpa brief dibuat mengikuti format dokumen standar proyek ini). Jangan membuat dokumen yang belum ada tanpa persetujuan user, dan jangan mengarang isinya — ikuti brief dan fakta proyek. Setelah dokumen dibuat, centang ceklis ini pada pekerjaan yang sama, lalu commit dan push.
 
-## Aturan File .md dan Folder docs/ (Rizky, 27 Des 2026)
+## Aturan File .md dan Folder docs/ (user, 27 Des 2026)
 
 File `.md` proyek — termasuk `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, dan seluruh isi folder `docs/` — **tidak boleh di-gitignore** dan **wajib di-commit serta di-push**. Satu-satunya pengecualian adalah folder `@agents/`/`.agents/` (pustaka skill, cukup lokal saja; sumber kebenarannya repo `rzkyfhrzi21/ai`) dan file `.md` milik dependensi (`node_modules/`, `vendor/`).
