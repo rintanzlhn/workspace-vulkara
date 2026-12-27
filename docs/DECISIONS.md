@@ -174,3 +174,16 @@ arsitektur, aset aplikasi hanya 2,2 MB.
 ## 11. Workflow debug dihapus 2026-12-27
 
 Keputusan user: hapus workflow debug semua proyek mobile, sisakan testing + release. `.github/workflows/build-apk-debug.yml` dihapus dari repo kode; referensi di workflow tersisa dan ARCHITECTURE.md diperbarui. Plan/spec historis tidak diubah.
+
+## 12. Release arm64-v8a saja 2026-12-27
+
+Keputusan Rizky: sederhanakan release jadi satu APK **arm64-v8a**
+saja, menggantikan split 3 ABI di §10. Workflow membangun
+`flutter build apk --release --split-per-abi --target-platform android-arm64`
+dan mengunggah satu artifact langsung `.apk` (`archive: false`)
+bernama `vulkara-release-<commit>-arm64-v8a.apk`. `--split-per-abi`
+dipertahankan agar versionCode arm64 (kode ABI x 1000 + nomor run)
+tidak turun dari release split sebelumnya, jadi APK baru tetap bisa
+menimpa yang terpasang. Gerbang testing commit sama dan versi
+otomatis tidak berubah. HP 32-bit dan emulator x86_64 tidak lagi
+mendapat APK release.

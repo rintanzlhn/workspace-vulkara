@@ -39,7 +39,7 @@ Karena itu, pemakaian pertama butuh internet untuk menyiapkan video. Sesudahnya,
 - **Flutter** dengan **Riverpod** untuk mengelola keadaan aplikasi.
 - Target utama **Android**.
 - Pengujian dan pembuatan aplikasi berjalan otomatis lewat **GitHub Actions**: aplikasi hanya dibuat kalau pengujiannya lulus.
-- Versi rilis dibuat terpisah per jenis prosesor HP (**split-per-ABI**), jadi ukuran unduhannya jauh lebih ringan.
+- Versi rilis dibuat khusus prosesor HP Android umum (**arm64-v8a**), jadi ukuran unduhannya jauh lebih ringan.
 
 ## Catatan penting
 
