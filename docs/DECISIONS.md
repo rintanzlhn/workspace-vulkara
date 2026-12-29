@@ -187,3 +187,21 @@ tidak turun dari release split sebelumnya, jadi APK baru tetap bisa
 menimpa yang terpasang. Gerbang testing commit sama dan versi
 otomatis tidak berubah. HP 32-bit dan emulator x86_64 tidak lagi
 mendapat APK release.
+
+## 13. Update APK in-app 2026-12-29
+
+Keputusan Rizky (semua proyek mobile): repo tetap privat, APK release
++ `update.json` diterbitkan ke `https://6666.web.id/apk/vulkara/`.
+Sesudah build signed arm64 hijau dan artifact ter-upload, workflow
+mengunggah APK yang sama via SSH deploy cloudflared (secrets
+`SSH_HOST`, `SSH_PORT`, `SSH_USERNAME`, `SSH_PRIVATE_KEY`), simpan
+maks 3 APK, lalu menulis `update.json` terakhir secara atomik
+(`versionCode` = 2000 + nomor run, sama dengan versionCode APK
+arm64 split; `versionName` `1.0.<run>-<commit>`; `apkUrl`,
+`sizeBytes`, `sha256`, `notes`, `mandatory=false`, `publishedAt`).
+Aplikasi mengecek saat kerangka dibuka; offline/gagal diam; dialog
+"Update tersedia" dengan Update Sekarang/Nanti (tunda 3 hari);
+unduh in-app dengan persen, verifikasi ukuran + sha256, layar
+install Android (FileProvider + `REQUEST_INSTALL_PACKAGES`, izin
+sekali). Bila secret SSH belum diisi, publikasi dilewati dengan
+peringatan dan artifact Actions tetap jalur cadangan manual.
