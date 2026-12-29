@@ -205,3 +205,11 @@ unduh in-app dengan persen, verifikasi ukuran + sha256, layar
 install Android (FileProvider + `REQUEST_INSTALL_PACKAGES`, izin
 sekali). Bila secret SSH belum diisi, publikasi dilewati dengan
 peringatan dan artifact Actions tetap jalur cadangan manual.
+
+Fallback host SSH (keputusan Rizky 29 Des 2026): workflow mencoba
+host berurutan — utama dari secret `SSH_HOST`
+(`ssh.666666666.loc.cc`), cadangan `ssh.6666.web.id`, terakhir
+`ssh.ksrpmidarmajaya.web.id` — dengan tes ssh ringan
+(`mkdir -p` folder tujuan); host pertama yang berhasil dipakai
+publikasi. Semua host gagal = peringatan saja, workflow tetap
+hijau dan artifact tetap tersedia.
