@@ -191,7 +191,10 @@ mendapat APK release.
 ## 13. Update APK in-app 2026-12-29
 
 Keputusan Rizky (semua proyek mobile): repo tetap privat, APK release
-+ `update.json` diterbitkan ke `https://6666.web.id/apk/vulkara/`.
++ `update.json` diterbitkan ke folder fisik `~/workspace/6666-web/apk/vulkara/`
+yang disajikan kedua domain; sejak 30 Des 2026 lokasi cek update
+aplikasi dan `apkUrl` adalah `https://666666666.loc.cc/apk/vulkara/`
+(jalur `6666.web.id` dipertahankan untuk aplikasi lama selama transisi).
 Sesudah build signed arm64 hijau dan artifact ter-upload, workflow
 mengunggah APK yang sama via SSH deploy cloudflared (secrets
 `SSH_HOST`, `SSH_PORT`, `SSH_USERNAME`, `SSH_PRIVATE_KEY`), simpan
